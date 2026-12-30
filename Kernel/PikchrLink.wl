@@ -1,7 +1,7 @@
 BeginPackage["PikchrLink`"];
 
 Pikchr::usage = "Pikchr[source] renders Pikchr source (a string or File[...]) as graphics.";
-Pikchr::build = "The PikchrLink library could not be compiled. Check that a C compiler is installed; see CCompilers[] in the CCompilerDriver package.";
+Pikchr::build = "The PikchrLink library could not be compiled or loaded. Check that a C compiler is installed; see CCompilers[] in the CCompilerDriver package.";
 PikchrSVG::usage = "PikchrSVG[source] converts Pikchr source (a string or File[...]) to an SVG string.";
 
 Begin["`Private`"];
@@ -26,10 +26,31 @@ darkNotebookQ[notebook_] := AbsoluteCurrentValue[notebook, LightDark] === "Dark"
 resolveDark[Automatic] := TrueQ[$Notebooks] && darkNotebookQ[EvaluationNotebook[]];
 resolveDark[value_] := value;
 
-render := render = LibraryFunctionLoad[
-  libraryFile[$root], "pikchrRender",
-  {"UTF8String", "UTF8String", Integer}, "DataStore"
-];
+(* Returns the library function, or $Failed without messages. *)
+loadRender[library_] :=
+  If[!FileExistsQ[library], $Failed,
+    Replace[
+      Quiet[LibraryFunctionLoad[library, "pikchrRender",
+        {"UTF8String", "UTF8String", Integer}, "DataStore"]],
+      Except[_LibraryFunction] -> $Failed
+    ]
+  ];
+
+(* An existing library may not load, for example one built by a newer Wolfram
+   version. It is then compiled again for this version, outside the paclet. *)
+loadOrRebuild[] :=
+  Module[{function, library},
+    function = loadRender[libraryFile[$root]];
+    If[function =!= $Failed, Return[function]];
+    library = versionLibrary[$root];
+    function = loadRender[library];
+    If[function =!= $Failed, Return[function]];
+    If[buildLibrary[$root, library] =!= $Failed, function = loadRender[library]];
+    If[function === $Failed, Message[Pikchr::build]];
+    function
+  ];
+
+render := render = loadOrRebuild[];
 
 fail[tag_, message_] := Failure[tag, <|"MessageTemplate" -> "`1`", "MessageParameters" -> {message}|>];
 

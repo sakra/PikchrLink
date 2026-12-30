@@ -18,6 +18,15 @@ PikchrLink`Private`userLibrary[root_] := FileNameJoin[{$UserBaseDirectory,
   Hash[StringJoin[ReadString /@ PikchrLink`Private`sourceFiles[root]], "SHA256", "HexString"],
   $SystemID, PikchrLink`Private`libraryName}];
 
+(* The library for a kernel that cannot load the one above, typically because it
+   was built by a newer Wolfram version. *)
+PikchrLink`Private`versionLibrary[root_] :=
+  With[{user = PikchrLink`Private`userLibrary[root]},
+    FileNameJoin[{DirectoryName[user],
+      "Wolfram-" <> ToString[Round[10 $VersionNumber]],
+      PikchrLink`Private`libraryName}]
+  ];
+
 (* True if the paclet has a library that is not older than the sources. *)
 PikchrLink`Private`bundledCurrentQ[root_] :=
   With[{library = PikchrLink`Private`bundledLibrary[root]},
@@ -57,7 +66,10 @@ PikchrLink`Private`libraryOutdatedQ[root_] :=
 
 (* Returns the library path, or $Failed. *)
 PikchrLink`Private`buildLibrary[root_] :=
-  Module[{target = DirectoryName[PikchrLink`Private`libraryFile[root]], library},
+  PikchrLink`Private`buildLibrary[root, PikchrLink`Private`libraryFile[root]];
+
+PikchrLink`Private`buildLibrary[root_, file_] :=
+  Module[{target = DirectoryName[file], library},
     Needs["CCompilerDriver`"];
     If[!DirectoryQ[target], CreateDirectory[target, CreateIntermediateDirectories -> True]];
     library = CCompilerDriver`CreateLibrary[

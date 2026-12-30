@@ -8,6 +8,8 @@ First release.
 - `Import` and `Export` of `.pikchr` files
 - `SymbolicPikchr`: diagrams as Wolfram expressions
 - Library compiled on load from the bundled Pikchr source
+- Library compiled again if the existing one cannot be loaded, for example one
+  built by a newer Wolfram version
 - Documentation pages and an example notebook
 
 Built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`
