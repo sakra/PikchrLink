@@ -3,7 +3,7 @@ PacletObject[<|
   "Creator" -> "Sascha Kratky",
   "License" -> "MIT",
   "Version" -> "0.1.0-prerelease",
-  "WolframVersion" -> "13.0+",
+  "WolframVersion" -> "14.0+",
   "Description" -> "Wolfram Language interface to the Pikchr diagram language",
   "Extensions" -> {
     {"Kernel", "Root" -> "Kernel", "Context" -> {"PikchrLink`", {"PikchrLink`SymbolicPikchr`", "SymbolicPikchr.wl"}}},

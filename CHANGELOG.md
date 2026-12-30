@@ -18,10 +18,11 @@ First release.
 - Diagrams that set `scale` are shown in full at the scaled size
 - Dashed and dotted lines are kept in graphics
 - Documentation pages and an example notebook
+- Requires Wolfram 14.0 or later
 
 Built and tested on `MacOSX-x86-64` and `Linux-x86-64`
-(Linux without the notebook front end). Tests also pass with Wolfram 13.3 to
+(Linux without the notebook front end). Tests also pass with Wolfram 14.0 to
 15.0 on `MacOSX-ARM64`, `Windows-x86-64` and `Linux-x86-64` under WSL (Ubuntu),
 and with Wolfram Engine 14.3 and 15.0 on `Linux-ARM64`. The example notebook
-evaluates in the notebook front end with Wolfram 13.3 to 15.0 on
+evaluates in the notebook front end with Wolfram 14.0 to 15.0 on
 `Windows-x86-64` and `Linux-x86-64` under WSL.
