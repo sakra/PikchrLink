@@ -1,36 +1,47 @@
-Notebook[{Cell["ToPikchrString", "ObjectName"], 
-  Cell[TextData[{Cell["   ", "ModInfo"], 
-     Cell[BoxData[RowBox[{"ToPikchrString", "[", StyleBox["diagram", "TI"], 
-         "]"}]], "InlineFormula"], "\[LineSeparator]", 
-     "converts a symbolic diagram to Pikchr source."}], "Usage"], 
-  Cell[TextData[{"Load with ", 
-     Cell[BoxData["Needs[\"PikchrLink`SymbolicPikchr`\"]"], "InlineFormula"], 
-     "."}], "Notes"], Cell[TextData[{"An invalid expression gives a ", 
-     Cell[BoxData["Failure"], "InlineFormula"], " with tag ", 
-     Cell[BoxData["\"PikchrSymbolicError\""], "InlineFormula"], "."}], 
-   "Notes"], Cell[CellGroupData[{Cell["Examples", "PrimaryExamplesSection"], 
-     Cell[TextData[{"Convert a diagram:"}], "ExampleText"], 
-     Cell[CellGroupData[{Cell[BoxData["ToPikchrString[PikchrDiagram[{PikchrBo\
-x[\"Hello\", \"Fill\" -> LightBlue], PikchrArrow[]}]]"], "Input"], 
+Notebook[
+ {Cell[BoxData[GridBox[
+     {{Cell[TextData[{ButtonBox["PikchrLink Guide", BaseStyle -> "Link", 
+           ButtonData -> "paclet:PikchrLink/guide/PikchrLink"]}], 
+        "PacletNameCell"], ""}}]], "AnchorBarGrid"], 
+  Cell[CellGroupData[{Cell["ToPikchrString", "ObjectName"], 
+     Cell[BoxData[GridBox[
+        {{"", Cell[TextData[{Cell[BoxData[RowBox[{"ToPikchrString", "[", 
+                 StyleBox["diagram", "TI"], "]"}]], "InlineFormula"], " ", 
+             "converts a symbolic diagram to Pikchr source."}]]}}]], 
+      "Usage"]}, Open]], 
+  Cell[CellGroupData[{Cell["Details", "NotesSection", 
+      WholeCellGroupOpener -> True], 
+     Cell[TextData[{"Load with ", 
+        Cell[BoxData["Needs[\"PikchrLink`SymbolicPikchr`\"]"], 
+         "InlineFormula"], "."}], "Notes"], 
+     Cell[TextData[{"An invalid expression gives a ", 
+        Cell[BoxData["Failure"], "InlineFormula"], " with tag ", 
+        Cell[BoxData["\"PikchrSymbolicError\""], "InlineFormula"], "."}], 
+      "Notes"]}, Open]], 
+  Cell[CellGroupData[{Cell["Examples", "PrimaryExamplesSection", 
+      WholeCellGroupOpener -> True], Cell[TextData[{"Convert a diagram:"}], 
+      "ExampleText"], Cell[CellGroupData[
+       {Cell[BoxData["ToPikchrString[PikchrDiagram[{PikchrBox[\"Hello\", \
+\"Fill\" -> LightBlue], PikchrArrow[]}]]"], "Input", CellLabel -> "In[1]:="], 
         Cell[BoxData["\"box \\\"Hello\\\" fill 0xdef0ff\\narrow\\n\""], 
-         "Output"]}, Open]], Cell[CellGroupData[
-       {Cell["Possible Issues", "ExampleSection"], 
+         "Output", CellLabel -> "Out[1]="]}, Open]], 
+     Cell[CellGroupData[{Cell["Possible Issues", "ExampleSection"], 
         Cell[TextData[{"Unknown attributes are reported:"}], "ExampleText"], 
         Cell[CellGroupData[{Cell[BoxData[
              "ToPikchrString[PikchrDiagram[{PikchrBox[\"Colour\" -> \
-\"red\"]}]]"], "Input"], Cell[BoxData[InterpretationBox[RowBox[{
-                TagBox["Failure", "SummaryHead"], "[", DynamicModuleBox[
-                 {Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
-                 TemplateBox[{PaneSelectorBox[{False -> GridBox[
-                       {{FrameBox[StyleBox["\"\[WarningSign]\"", Directive[
-                          "Message", 35], StripOnInput -> False], 
-                          ContentPadding -> False, FrameStyle -> None, 
-                          FrameMargins -> {{0, 0}, {0, 0}}, StripOnInput -> 
-                          False], GridBox[{{RowBox[{TagBox[TemplateBox[
-                          {"\"Message\"", "\": \""}, "RowDefault"], 
-                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
-                          TagBox[TagBox["\"Not a valid symbolic Pikchr \
-expression: \
+\"red\"]}]]"], "Input", CellLabel -> "In[2]:="], 
+           Cell[BoxData[InterpretationBox[RowBox[{TagBox["Failure", 
+                 "SummaryHead"], "[", DynamicModuleBox[{Typeset`open$$ = 
+                   False, Typeset`embedState$$ = "Ready"}, TemplateBox[
+                  {PaneSelectorBox[{False -> GridBox[{{FrameBox[StyleBox[
+                          "\"\[WarningSign]\"", Directive["Message", 35], 
+                          StripOnInput -> False], ContentPadding -> False, 
+                          FrameStyle -> None, FrameMargins -> {{0, 0}, 
+                          {0, 0}}, StripOnInput -> False], GridBox[
+                          {{RowBox[{TagBox[TemplateBox[{"\"Message\"", 
+                          "\": \""}, "RowDefault"], "SummaryItemAnnotation"], 
+                          "\[InvisibleSpace]", TagBox[TagBox["\"Not a valid \
+symbolic Pikchr expression: \
 \\!\\(\\*TagBox[\\\"\\\\\\\"\\\\\\\\\\\\\\\"Colour\\\\\\\\\\\\\\\" -> \
 \\\\\\\\\\\\\\\"red\\\\\\\\\\\\\\\"\\\\\\\"\\\", Function[Short[Slot[1], \
 3]]]\\)\"", HoldForm], "SummaryItem"]}]}, {RowBox[{TagBox[TemplateBox[
@@ -92,21 +103,24 @@ expression: \
                  "Not a valid symbolic Pikchr expression: `1`", 
                 "MessageParameters" -> {"\"Colour\" -> \"red\""}, 
                 "Expression" -> "Colour" -> "red"|>], Selectable -> False, 
-              Editable -> False, SelectWithContents -> True]], "Output"]}, 
-          Open]]}, Open]]}, Open]], 
-  Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
-     Cell[TextData[{Cell[BoxData[ButtonBox["PikchrDiagram", 
-           BaseStyle -> "Link", ButtonData -> 
-            "paclet:PikchrLink/ref/PikchrDiagram"]], "InlineFormula"], 
-        " \[FilledVerySmallSquare] ", Cell[BoxData[ButtonBox["Pikchr", 
-           BaseStyle -> "Link", ButtonData -> 
-            "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"]}], 
-      "SeeAlso"]}, Open]], 
-  Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
-     Cell["Categorization", "CategorizationSection"], 
-     Cell["Symbol", "Categorization"], Cell["PikchrLink", "Categorization"], 
-     Cell["PikchrLink`SymbolicPikchr`", "Categorization"], 
-     Cell["PikchrLink/ref/ToPikchrString", "Categorization"]}, Closed]]}, 
+              Editable -> False, SelectWithContents -> True]], "Output", 
+            CellLabel -> "Out[2]="]}, Open]]}, Open]]}, Open]], 
+  Cell["See Also", "SeeAlsoSection"], 
+  Cell[TextData[{ButtonBox["PikchrDiagram", BaseStyle -> "Link", 
+      ButtonData -> "paclet:PikchrLink/ref/PikchrDiagram"], 
+     "  \[FilledSmallCircle]  ", ButtonBox["Pikchr", BaseStyle -> "Link", 
+      ButtonData -> "paclet:PikchrLink/ref/Pikchr"]}], "SeeAlso"], 
+  Cell["Related Guide", "MoreAboutSection"], 
+  Cell[TextData[{ButtonBox["PikchrLink", BaseStyle -> "Link", 
+      ButtonData -> "paclet:PikchrLink/guide/PikchrLink"]}], "MoreAbout"], 
+  Cell["Symbol", "Categorization", CellLabel -> "Entity Type", 
+   CellOpen -> False], Cell["PikchrLink", "Categorization", 
+   CellLabel -> "Paclet Name", CellOpen -> False], 
+  Cell["PikchrLink`SymbolicPikchr`", "Categorization", 
+   CellLabel -> "Context", CellOpen -> False], 
+  Cell["PikchrLink/ref/ToPikchrString", "Categorization", CellLabel -> "URI", 
+   CellOpen -> False]}, Saveable -> False, ScreenStyleEnvironment -> 
+  "Working", WindowTitle -> "ToPikchrString", 
  TaggingRules -> {"Paclet" -> "PikchrLink", 
    "Metadata" -> {"context" -> "PikchrLink`SymbolicPikchr`", 
      "keywords" -> {"ToPikchrString", "PikchrLink", "Pikchr", "diagram"}, 

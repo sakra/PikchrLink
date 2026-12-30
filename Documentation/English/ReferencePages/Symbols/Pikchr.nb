@@ -1,38 +1,50 @@
-Notebook[{Cell["Pikchr", "ObjectName"], 
-  Cell[TextData[{Cell["   ", "ModInfo"], 
-     Cell[BoxData[RowBox[{"Pikchr", "[", StyleBox["source", "TI"], "]"}]], 
-      "InlineFormula"], "\[LineSeparator]", 
-     "renders the Pikchr source string as graphics.", "\n", 
-     Cell["   ", "ModInfo"], 
-     Cell[BoxData[RowBox[{"Pikchr", "[", RowBox[{"File", "[", 
-           StyleBox["path", "TI"], "]"}], "]"}]], "InlineFormula"], 
-     "\[LineSeparator]", "renders a UTF-8 file containing Pikchr source."}], 
-   "Usage"], Cell[TextData[{"The following options can be given: ", 
-     Cell[BoxData["\"DarkMode\""], "InlineFormula"], ", ", 
-     Cell[BoxData["\"CSSClass\""], "InlineFormula"], " and ", 
-     Cell[BoxData["Background"], "InlineFormula"], "."}], "Notes"], 
-  Cell[TextData[{Cell[BoxData["\"DarkMode\""], "InlineFormula"], " can be ", 
-     Cell[BoxData["True"], "InlineFormula"], ", ", Cell[BoxData["False"], 
-      "InlineFormula"], " or ", Cell[BoxData["Automatic"], "InlineFormula"], 
-     " (default). ", Cell[BoxData["Automatic"], "InlineFormula"], " follows \
-the Light/Dark appearance of the notebook at the time of evaluation; without \
-a notebook it means light."}], "Notes"], 
-  Cell[TextData[{Cell[BoxData["\"CSSClass\""], "InlineFormula"], 
-     " sets the class attribute of the SVG element. The default is ", 
-     Cell[BoxData["None"], "InlineFormula"], "."}], "Notes"], 
-  Cell[TextData[{Cell[BoxData["Background -> Automatic"], "InlineFormula"], 
-     " (default) adds a dark gray background in dark mode and none \
-otherwise."}], "Notes"], Cell[TextData[{"Errors are returned as a ", 
-     Cell[BoxData["Failure"], "InlineFormula"], ", for example with tag ", 
-     Cell[BoxData["\"PikchrSyntaxError\""], "InlineFormula"], "."}], 
-   "Notes"], Cell[CellGroupData[{Cell["Examples", "PrimaryExamplesSection"], 
-     Cell[TextData[{"Render a diagram:"}], "ExampleText"], 
-     Cell[CellGroupData[
-       {Cell[BoxData["Pikchr[\"arrow; box \\\"Hello\\\"; arrow\"]"], 
-         "Input"], Cell[BoxData[GraphicsBox[GeometricTransformationBox[
-            {Thickness[0.0038367096378146104], StyleBox[{FilledCurveBox[{{{0, 
-                2, 0}, {0, 1, 0}}}, {{{74.16000366210938, 38.15999984741211}, 
-                {62.63999938964844, 42.47999954223633}, {62.63999938964844, 
+Notebook[
+ {Cell[BoxData[GridBox[
+     {{Cell[TextData[{ButtonBox["PikchrLink Guide", BaseStyle -> "Link", 
+           ButtonData -> "paclet:PikchrLink/guide/PikchrLink"]}], 
+        "PacletNameCell"], ""}}]], "AnchorBarGrid"], 
+  Cell[CellGroupData[{Cell["Pikchr", "ObjectName"], 
+     Cell[BoxData[GridBox[
+        {{"", Cell[TextData[{Cell[BoxData[RowBox[{"Pikchr", "[", 
+                 StyleBox["source", "TI"], "]"}]], "InlineFormula"], " ", 
+             "renders the Pikchr source string as graphics."}]]}, 
+         {"", Cell[TextData[{Cell[BoxData[RowBox[{"Pikchr", "[", 
+                 RowBox[{"File", "[", StyleBox["path", "TI"], "]"}], "]"}]], 
+              "InlineFormula"], " ", 
+             "renders a UTF-8 file containing Pikchr source."}]]}}]], 
+      "Usage"]}, Open]], 
+  Cell[CellGroupData[{Cell["Details", "NotesSection", 
+      WholeCellGroupOpener -> True], 
+     Cell[TextData[{"The following options can be given: ", 
+        Cell[BoxData["\"DarkMode\""], "InlineFormula"], ", ", 
+        Cell[BoxData["\"CSSClass\""], "InlineFormula"], " and ", 
+        Cell[BoxData["Background"], "InlineFormula"], "."}], "Notes"], 
+     Cell[TextData[{Cell[BoxData["\"DarkMode\""], "InlineFormula"], 
+        " can be ", Cell[BoxData["True"], "InlineFormula"], ", ", 
+        Cell[BoxData["False"], "InlineFormula"], " or ", 
+        Cell[BoxData["Automatic"], "InlineFormula"], " (default). ", 
+        Cell[BoxData["Automatic"], "InlineFormula"], " follows the Light/Dark \
+appearance of the notebook at the time of evaluation; without a notebook it \
+means light."}], "Notes"], Cell[TextData[{Cell[BoxData["\"CSSClass\""], 
+         "InlineFormula"], 
+        " sets the class attribute of the SVG element. The default is ", 
+        Cell[BoxData["None"], "InlineFormula"], "."}], "Notes"], 
+     Cell[TextData[{Cell[BoxData["Background -> Automatic"], 
+         "InlineFormula"], " (default) adds a dark gray background in dark \
+mode and none otherwise."}], "Notes"], 
+     Cell[TextData[{"Errors are returned as a ", Cell[BoxData["Failure"], 
+         "InlineFormula"], ", for example with tag ", 
+        Cell[BoxData["\"PikchrSyntaxError\""], "InlineFormula"], "."}], 
+      "Notes"]}, Open]], 
+  Cell[CellGroupData[{Cell["Examples", "PrimaryExamplesSection", 
+      WholeCellGroupOpener -> True], Cell[TextData[{"Render a diagram:"}], 
+      "ExampleText"], Cell[CellGroupData[
+       {Cell[BoxData["Pikchr[\"arrow; box \\\"Hello\\\"; arrow\"]"], "Input", 
+         CellLabel -> "In[1]:="], Cell[BoxData[GraphicsBox[
+           GeometricTransformationBox[{Thickness[0.0038367096378146104], 
+             StyleBox[{FilledCurveBox[{{{0, 2, 0}, {0, 1, 0}}}, 
+                {{{74.16000366210938, 38.15999984741211}, {62.63999938964844, 
+                42.47999954223633}, {62.63999938964844, 
                 33.84000015258789}}}]}, {Thickness[0.008287293146986988]}, 
               StripOnInput -> False], StyleBox[{JoinedCurveBox[{{{0, 2, 0}}}, 
                 {{{2.1600000858306885, 38.15999984741211}, {68.4000015258789, 
@@ -367,14 +379,15 @@ otherwise."}], "Notes"], Cell[TextData[{"Errors are returned as a ",
                JoinForm[{"Miter", 4.}], Thickness[0.008287293146986988]}, 
               StripOnInput -> False]}, {{{1, 0}, {0, -1}}, {0, 0}}], 
            ImageSize -> {261., 77.}, PlotRange -> {{0., 260.64}, {0., 
-             -76.32}}, AspectRatio -> Automatic]], "Output"]}, Open]], 
+             -76.32}}, AspectRatio -> Automatic]], "Output", 
+         CellLabel -> "Out[1]="]}, Open]], 
      Cell[CellGroupData[{Cell["Options", "ExampleSection"], 
         Cell[TextData[{"Use colors for a dark background:"}], "ExampleText"], 
         Cell[CellGroupData[{Cell[BoxData[
              "Pikchr[\"box \\\"Hello\\\"; arrow; circle\", \"DarkMode\" -> \
-True]"], "Input"], Cell[BoxData[GraphicsBox[GeometricTransformationBox[{
-                Thickness[0.0039013732833957553], StyleBox[{JoinedCurveBox[
-                   {{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, 
+True]"], "Input", CellLabel -> "In[2]:="], Cell[BoxData[GraphicsBox[
+              GeometricTransformationBox[{Thickness[0.0039013732833957553], 
+                StyleBox[{JoinedCurveBox[{{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, 
                    {{{2.1600000858306885, 74.16000366210938}, 
                    {110.16000366210938, 74.16000366210938}, 
                    {110.16000366210938, 2.1600000858306885}, 
@@ -726,19 +739,20 @@ True]"], "Input"], Cell[BoxData[GraphicsBox[GeometricTransformationBox[{
                  StripOnInput -> False]}, {{{1, 0}, {0, -1}}, {0, 0}}], 
               {Background -> GrayLevel[0.1], ImageSize -> {257., 77.}, 
                PlotRange -> {{0., 256.32}, {0., -76.32}}, AspectRatio -> 
-                Automatic}]], "Output"]}, Open]], 
+                Automatic}]], "Output", CellLabel -> "Out[2]="]}, Open]], 
         Cell[TextData[{"Choose the background:"}], "ExampleText"], 
         Cell[CellGroupData[{Cell[BoxData[
              "Pikchr[\"box \\\"Hello\\\"\", Background -> LightYellow]"], 
-            "Input"], Cell[BoxData[GraphicsBox[GeometricTransformationBox[{
-                Thickness[0.008903133903133903], StyleBox[{JoinedCurveBox[
-                   {{{0, 2, 0}, {0, 1, 0}, {0, 1, 0}}}, 
-                   {{{2.1600000858306885, 74.16000366210938}, 
-                   {110.16000366210938, 74.16000366210938}, 
-                   {110.16000366210938, 2.1600000858306885}, 
-                   {2.1600000858306885, 2.1600000858306885}}}, CurveClosed -> 
-                    {1}]}, {CapForm["Butt"], JoinForm[{"Miter", 4.}], 
-                  Thickness[0.019230769994931344]}, StripOnInput -> False], 
+            "Input", CellLabel -> "In[3]:="], 
+           Cell[BoxData[GraphicsBox[GeometricTransformationBox[{Thickness[
+                 0.008903133903133903], StyleBox[{JoinedCurveBox[{{{0, 2, 0}, 
+                   {0, 1, 0}, {0, 1, 0}}}, {{{2.1600000858306885, 
+                   74.16000366210938}, {110.16000366210938, 
+                   74.16000366210938}, {110.16000366210938, 
+                   2.1600000858306885}, {2.1600000858306885, 
+                   2.1600000858306885}}}, CurveClosed -> {1}]}, 
+                 {CapForm["Butt"], JoinForm[{"Miter", 4.}], Thickness[
+                   0.019230769994931344]}, StripOnInput -> False], 
                 StyleBox[{FilledCurveBox[{{{0, 2, 0}, {0, 1, 0}, {1, 3, 3}, 
                     {1, 3, 3}, {1, 3, 3}, {0, 1, 0}, {0, 1, 0}, {0, 1, 0}, 
                     {0, 1, 0}, {0, 1, 0}, {1, 3, 3}, {1, 3, 3}, {1, 3, 3}, 
@@ -1056,31 +1070,32 @@ True]"], "Input"], Cell[BoxData[GraphicsBox[GeometricTransformationBox[{
                    0.008903133903133903]}, StripOnInput -> False]}, {{{1, 0}, 
                 {0, -1}}, {0, 0}}], {Background -> RGBColor[1, 1, 0.85], 
                ImageSize -> {113., 77.}, PlotRange -> {{0., 112.32}, {0., 
-                 -76.32}}, AspectRatio -> Automatic}]], "Output"]}, Open]]}, 
-       Open]], Cell[CellGroupData[{Cell["Possible Issues", "ExampleSection"], 
+                 -76.32}}, AspectRatio -> Automatic}]], "Output", 
+            CellLabel -> "Out[3]="]}, Open]]}, Open]], 
+     Cell[CellGroupData[{Cell["Possible Issues", "ExampleSection"], 
         Cell[TextData[{"Invalid source gives a ", Cell[BoxData["Failure"], 
             "InlineFormula"], ":"}], "ExampleText"], 
-        Cell[CellGroupData[{Cell[BoxData["Pikchr[\"box (\"]"], "Input"], 
-           Cell[BoxData[InterpretationBox[RowBox[{TagBox["Failure", 
-                 "SummaryHead"], "[", DynamicModuleBox[{Typeset`open$$ = 
-                   False, Typeset`embedState$$ = "Ready"}, TemplateBox[
-                  {PaneSelectorBox[{False -> GridBox[{{FrameBox[StyleBox[
-                          "\"\[WarningSign]\"", Directive["Message", 35], 
-                          StripOnInput -> False], ContentPadding -> False, 
-                          FrameStyle -> None, FrameMargins -> {{0, 0}, 
-                          {0, 0}}, StripOnInput -> False], GridBox[
-                          {{TagBox[GridBox[{{TagBox["\"Message: \"", 
+        Cell[CellGroupData[{Cell[BoxData["Pikchr[\"box (\"]"], "Input", 
+            CellLabel -> "In[4]:="], Cell[BoxData[InterpretationBox[
+              RowBox[{TagBox["Failure", "SummaryHead"], "[", DynamicModuleBox[
+                 {Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+                 TemplateBox[{PaneSelectorBox[{False -> GridBox[
+                       {{FrameBox[StyleBox["\"\[WarningSign]\"", Directive[
+                          "Message", 35], StripOnInput -> False], 
+                          ContentPadding -> False, FrameStyle -> None, 
+                          FrameMargins -> {{0, 0}, {0, 0}}, StripOnInput -> 
+                          False], GridBox[{{TagBox[GridBox[{{TagBox[
+                          "\"Message: \"", "SummaryItemAnnotation"], 
+                          "\[InvisibleSpace]", TagBox[StyleBox["\"/*    1 */  \
+box (\\n               ^\\nERROR: syntax error\\n\"", FontFamily -> 
+                          "Source Code Pro", StripOnInput -> False], 
+                          "SummaryItem"]}}, GridBoxItemSize -> {"Columns" -> 
+                          {6.5, All, Automatic}}, GridBoxAlignment -> 
+                          {"Columns" -> {{Left}}}, GridBoxSpacings -> 
+                          {"Columns" -> {{0}}}], "SummaryItem"]}, {TagBox[
+                          GridBox[{{TagBox["\"Tag: \"", 
                           "SummaryItemAnnotation"], "\[InvisibleSpace]", 
-                          TagBox[StyleBox["\"/*    1 */  box (\\n             \
-  ^\\nERROR: syntax error\\n\"", FontFamily -> "Source Code Pro", 
-                          StripOnInput -> False], "SummaryItem"]}}, 
-                          GridBoxItemSize -> {"Columns" -> {6.5, All, 
-                          Automatic}}, GridBoxAlignment -> {"Columns" -> 
-                          {{Left}}}, GridBoxSpacings -> {"Columns" -> 
-                          {{0}}}], "SummaryItem"]}, {TagBox[GridBox[
-                          {{TagBox["\"Tag: \"", "SummaryItemAnnotation"], 
-                          "\[InvisibleSpace]", TagBox[
-                          "\"PikchrSyntaxError\"", "SummaryItem"]}}, 
+                          TagBox["\"PikchrSyntaxError\"", "SummaryItem"]}}, 
                           GridBoxItemSize -> {"Columns" -> {6.5, All, 
                           Automatic}}, GridBoxAlignment -> {"Columns" -> 
                           {{Left}}}, GridBoxSpacings -> {"Columns" -> 
@@ -1136,25 +1151,28 @@ True]"], "Input"], Cell[BoxData[GraphicsBox[GeometricTransformationBox[{
 error\n"}, "Message" -> Style[
                   "/*    1 */  box (\n               ^\nERROR: syntax \
 error\n", FontFamily -> "Source Code Pro"]|>], Selectable -> False, 
-              Editable -> False, SelectWithContents -> True]], "Output"]}, 
-          Open]]}, Open]]}, Open]], 
-  Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
-     Cell[TextData[{Cell[BoxData[ButtonBox["PikchrSVG", BaseStyle -> "Link", 
-           ButtonData -> "paclet:PikchrLink/ref/PikchrSVG"]], 
-         "InlineFormula"], " \[FilledVerySmallSquare] ", 
-        Cell[BoxData[ButtonBox["\"Pikchr\"", BaseStyle -> "Link", 
-           ButtonData -> "paclet:PikchrLink/ref/format/Pikchr"]], 
-         "InlineFormula"]}], "SeeAlso"]}, Open]], 
-  Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
-     Cell["Categorization", "CategorizationSection"], 
-     Cell["Symbol", "Categorization"], Cell["PikchrLink", "Categorization"], 
-     Cell["PikchrLink`", "Categorization"], Cell["PikchrLink/ref/Pikchr", 
-      "Categorization"]}, Closed]]}, TaggingRules -> 
-  {"Paclet" -> "PikchrLink", "Metadata" -> {"context" -> "PikchrLink`", 
-     "keywords" -> {"Pikchr", "PikchrLink", "Pikchr", "diagram"}, 
-     "title" -> "Pikchr", "type" -> "Symbol", 
-     "uri" -> "PikchrLink/ref/Pikchr", "summary" -> 
-      "Pikchr renders Pikchr diagram source as graphics.", 
+              Editable -> False, SelectWithContents -> True]], "Output", 
+            CellLabel -> "Out[4]="]}, Open]]}, Open]]}, Open]], 
+  Cell["See Also", "SeeAlsoSection"], 
+  Cell[TextData[{ButtonBox["PikchrSVG", BaseStyle -> "Link", 
+      ButtonData -> "paclet:PikchrLink/ref/PikchrSVG"], 
+     "  \[FilledSmallCircle]  ", ButtonBox["\"Pikchr\"", BaseStyle -> "Link", 
+      ButtonData -> "paclet:PikchrLink/ref/format/Pikchr"]}], "SeeAlso"], 
+  Cell["Related Guide", "MoreAboutSection"], 
+  Cell[TextData[{ButtonBox["PikchrLink", BaseStyle -> "Link", 
+      ButtonData -> "paclet:PikchrLink/guide/PikchrLink"]}], "MoreAbout"], 
+  Cell["Symbol", "Categorization", CellLabel -> "Entity Type", 
+   CellOpen -> False], Cell["PikchrLink", "Categorization", 
+   CellLabel -> "Paclet Name", CellOpen -> False], 
+  Cell["PikchrLink`", "Categorization", CellLabel -> "Context", 
+   CellOpen -> False], Cell["PikchrLink/ref/Pikchr", "Categorization", 
+   CellLabel -> "URI", CellOpen -> False]}, Saveable -> False, 
+ ScreenStyleEnvironment -> "Working", WindowTitle -> "Pikchr", 
+ TaggingRules -> {"Paclet" -> "PikchrLink", 
+   "Metadata" -> {"context" -> "PikchrLink`", "keywords" -> 
+      {"Pikchr", "PikchrLink", "Pikchr", "diagram"}, "title" -> "Pikchr", 
+     "type" -> "Symbol", "uri" -> "PikchrLink/ref/Pikchr", 
+     "summary" -> "Pikchr renders Pikchr diagram source as graphics.", 
      "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, 
      "language" -> "en"}}, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
    "Reference.nb"]]

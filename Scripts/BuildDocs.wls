@@ -17,9 +17,10 @@ code[s_String] := Cell[BoxData[s], "InlineFormula"];
 codes[items_] := Riffle[code /@ items, ", "];
 arg[s_String] := StyleBox[s, "TI"];
 
-usage[forms_] := Cell[TextData[Flatten[Riffle[
-  {Cell["   ", "ModInfo"], Cell[BoxData[RowBox[#[[1]]]], "InlineFormula"],
-    "\[LineSeparator]", #[[2]]} & /@ forms, "\n"]]], "Usage"];
+(* The layout follows that of built reference pages. *)
+usage[forms_] := Cell[BoxData[GridBox[
+  {"", Cell[TextData[{Cell[BoxData[RowBox[#[[1]]]], "InlineFormula"], " ", #[[2]]}]]} & /@ forms]],
+  "Usage"];
 
 note[parts__] := Cell[TextData[{parts}], "Notes"];
 text[parts__] := Cell[TextData[{parts}], "ExampleText"];
@@ -34,15 +35,50 @@ example[input_String] :=
 
 section[title_, cells__] := group[{Cell[title, "ExampleSection"], cells}];
 
-examples[cells__] := group[{Cell["Examples", "PrimaryExamplesSection"], cells}];
+examples[cells__] := group[{Cell["Examples", "PrimaryExamplesSection",
+  WholeCellGroupOpener -> True], cells}];
 
-seeAlso[links__] := group[{Cell["See Also", "SeeAlsoSection"],
-  Cell[TextData[Riffle[{links}, " \[FilledVerySmallSquare] "]], "SeeAlso"]}];
+guideLink = ButtonBox["PikchrLink", BaseStyle -> "Link",
+  ButtonData -> "paclet:PikchrLink/guide/PikchrLink"];
 
-metadata[type_, uri_, context_ : "PikchrLink`"] := group[{Cell["Metadata", "MetadataSection"],
-  Cell["Categorization", "CategorizationSection"],
-  Cell[type, "Categorization"], Cell["PikchrLink", "Categorization"],
-  Cell[context, "Categorization"], Cell["PikchrLink/" <> uri, "Categorization"]}, Closed];
+seeAlso[links__] := Sequence[
+  Cell["See Also", "SeeAlsoSection"],
+  Cell[TextData[Riffle[{links} /. Cell[BoxData[button_], "InlineFormula"] :> button,
+    "  \[FilledSmallCircle]  "]], "SeeAlso"],
+  Cell["Related Guide", "MoreAboutSection"],
+  Cell[TextData[{guideLink}], "MoreAbout"]];
+
+metadata[type_, uri_, context_ : "PikchrLink`"] := Sequence @@ MapThread[
+  Cell[#1, "Categorization", CellLabel -> #2, CellOpen -> False] &,
+  {{type, "PikchrLink", context, "PikchrLink/" <> uri},
+   {"Entity Type", "Paclet Name", "Context", "URI"}}];
+
+(* The bar at the top of a page, linking to the guide. *)
+anchorBar = Cell[BoxData[GridBox[{{Cell[TextData[{ButtonBox["PikchrLink Guide",
+  BaseStyle -> "Link", ButtonData -> "paclet:PikchrLink/guide/PikchrLink"]}],
+  "PacletNameCell"], ""}}]], "AnchorBarGrid"];
+
+(* Puts the title with its usage, and the notes under "Details". *)
+arrange[{title : Cell[_, "ObjectName"], rest___}] :=
+  Module[{cells = {rest}, usageCells, notes, others},
+    usageCells = Cases[cells, Cell[_, "Usage"]];
+    notes = Cases[cells, Cell[_, "Notes"]];
+    others = DeleteCases[cells, Cell[_, "Usage" | "Notes"]];
+    Join[
+      {anchorBar, group[Prepend[usageCells, title]]},
+      If[notes === {}, {}, {group[Prepend[notes,
+        Cell["Details", "NotesSection", WholeCellGroupOpener -> True]]]}],
+      others]
+  ];
+arrange[cells_] := cells;
+
+(* In[n]:= and Out[n]= labels, numbered through the page. *)
+numberCells[cells_] :=
+  Module[{n = 0},
+    cells /. {
+      Cell[boxes_, "Input"] :> Cell[boxes, "Input", CellLabel -> "In[" <> ToString[++n] <> "]:="],
+      Cell[boxes_, "Output"] :> Cell[boxes, "Output", CellLabel -> "Out[" <> ToString[n] <> "]="]}
+  ];
 
 (* Page summaries for the search index. *)
 summaries = <|
@@ -56,8 +92,9 @@ summaries = <|
 
 (* Documentation Center search takes titles and links from this metadata. *)
 searchMetadata[cells_] :=
-  Module[{title = cells[[1, 1]], categories, uri, type},
-    categories = Cases[cells, Cell[c_String, "Categorization"] :> c, Infinity];
+  Module[{title, categories, uri, type},
+    title = First[Cases[cells, Cell[t_String, "ObjectName" | "GuideTitle"] :> t, Infinity]];
+    categories = Cases[cells, Cell[c_String, "Categorization", ___] :> c, Infinity];
     type = First[categories];
     uri = Last[categories];
     {"context" -> categories[[3]], "keywords" -> {title, "PikchrLink", "Pikchr", "diagram"},
@@ -65,12 +102,17 @@ searchMetadata[cells_] :=
      "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, "language" -> "en"}
   ];
 
-write[path_List, stylesheet_, cells_List] :=
-  Module[{file = FileNameJoin[{root, "Documentation", "English", Sequence @@ path}]},
+write[path_List, stylesheet_, content_List] :=
+  Module[{file = FileNameJoin[{root, "Documentation", "English", Sequence @@ path}], cells, search},
+    cells = numberCells[arrange[content]];
+    search = searchMetadata[cells];
     If[!DirectoryQ[DirectoryName[file]],
       CreateDirectory[DirectoryName[file], CreateIntermediateDirectories -> True]];
     Put[Notebook[cells,
-      TaggingRules -> {"Paclet" -> "PikchrLink", "Metadata" -> searchMetadata[cells]},
+      Saveable -> False,
+      ScreenStyleEnvironment -> "Working",
+      WindowTitle -> ("title" /. search),
+      TaggingRules -> {"Paclet" -> "PikchrLink", "Metadata" -> search},
       StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, stylesheet]], file];
     Print["Wrote ", file]
   ];
@@ -201,13 +243,20 @@ write[{"ReferencePages", "Symbols", "ToPikchrString.nb"}, "Reference.nb", {
 }];
 
 (* ---- guide ---- *)
+function[name_, uri_, arguments_, description_] := Cell[TextData[{
+  ButtonBox[name, BaseStyle -> "Link", ButtonData -> "paclet:PikchrLink/" <> uri],
+  StyleBox[arguments, "InlineCode"], "  \[Dash]  ", description}], "GuideFunction"];
+
 write[{"Guides", "PikchrLink.nb"}, "Reference.nb", {
   Cell["PikchrLink", "GuideTitle"],
   Cell["PikchrLink renders diagrams written in the Pikchr markup language. The library is compiled when the paclet is loaded, which requires a C compiler if no library for the platform is included.", "GuideAbstract"],
-  Cell[TextData[{pikchr, " \[LongDash] render Pikchr source as graphics"}], "GuideText"],
-  Cell[TextData[{pikchrSVG, " \[LongDash] convert Pikchr source to SVG"}], "GuideText"],
-  Cell[TextData[{format, " \[LongDash] import and export .pikchr files"}], "GuideText"],
-  Cell[TextData[{link["PikchrDiagram", "ref/PikchrDiagram"], " \[LongDash] symbolic representation of a diagram"}], "GuideText"],
-  Cell[TextData[{link["ToPikchrString", "ref/ToPikchrString"], " \[LongDash] convert a symbolic diagram to Pikchr source"}], "GuideText"],
+  Cell["Rendering", "GuideFunctionsSection"],
+  function["Pikchr", "ref/Pikchr", "[source]", "render Pikchr source as graphics"],
+  function["PikchrSVG", "ref/PikchrSVG", "[source]", "convert Pikchr source to SVG"],
+  Cell["Files", "GuideFunctionsSection"],
+  function["\"Pikchr\"", "ref/format/Pikchr", "", "import and export .pikchr files"],
+  Cell["Symbolic diagrams", "GuideFunctionsSection"],
+  function["PikchrDiagram", "ref/PikchrDiagram", "[{statements}]", "symbolic representation of a diagram"],
+  function["ToPikchrString", "ref/ToPikchrString", "[diagram]", "convert a symbolic diagram to Pikchr source"],
   metadata["Guide", "guide/PikchrLink"]
 }];
