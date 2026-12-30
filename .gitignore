@@ -1,0 +1,49 @@
+# build directories
+build/
+builds/
+build_*/
+build-*/
+out/
+.out
+
+# tool caches
+.cache/
+
+# OS noise
+.DS_Store
+Icon?
+Thumbs.db
+
+# IDE noise
+.project
+.classpath
+.settings/
+.idea/
+.run/
+.vscode/
+.ionide/
+.openidea/
+.vs/
+*.iml
+*.DotSettings.user
+
+# temporary and OS files
+*.log
+*.tmp
+*.swp
+
+# secrets and credentials
+.env
+.env.local
+*.key
+*.pem
+credentials.json
+
+# AI agents
+.claude/
+.codex/
+.junie/
+.air/
+.mcp.json
+.codegraph/
+.agents/

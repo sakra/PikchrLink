@@ -1,0 +1,39 @@
+# Set default behavior to automatically normalize line endings
+*                   text=auto
+
+# Source code files
+*.cpp               text diff=cpp
+*.hpp               text diff=cpp
+*.h                 text diff=cpp
+*.c                 text diff=c
+*.hh                text diff=cpp
+*.cxx               text diff=cpp
+*.md                text diff=markdown
+
+# Unix-style line endings (LF)
+*.sh                eol=lf
+*.[1-9]             eol=lf
+*.patch             eol=lf
+*.py                eol=lf
+*.wl                eol=lf
+*.wls               eol=lf
+*.pikchr            eol=lf
+.shellcheckrc       eol=lf
+
+# Windows-style line endings (CRLF)
+*.bat               eol=crlf
+*.cmd               eol=crlf
+*.vbs               eol=crlf
+*.ps1               eol=crlf
+
+# Binary files (no conversion)
+*.nb                binary
+*.pdf               binary
+*.png               binary
+*.jpg               binary
+*.gif               binary
+*.ico               binary
+*.xlsx              binary
+*.pptx              binary
+*.gz                binary
+*.db                binary
