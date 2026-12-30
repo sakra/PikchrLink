@@ -18,7 +18,7 @@ ImportExport`RegisterImport["Pikchr",
 ImportExport`RegisterExport["Pikchr", exportSource];
 
 (* Recognize the .pikchr extension. RegisterFormat's "Extensions" option is not
-   picked up in Wolfram 16.0, so this uses an internal function. If that goes
+   picked up, so this uses an internal function. If that goes
    away, the format has to be named explicitly. *)
 FileFormat;
 If[Names["FileFormatDump`UpdateFileNamePatterns"] =!= {},
