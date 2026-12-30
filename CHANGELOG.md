@@ -14,4 +14,7 @@ First release.
 
 Built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`
 (Linux without the notebook front end). Tests also pass with Wolfram 13.3 to
-16.0 on `MacOSX-ARM64` and with Wolfram Engine 14.3 and 15.0 on `Linux-ARM64`.
+16.0 on `MacOSX-ARM64`, `Windows-x86-64` and `Linux-x86-64` under WSL (Ubuntu),
+and with Wolfram Engine 14.3 and 15.0 on `Linux-ARM64`. The example notebook
+evaluates in the notebook front end with Wolfram 13.3 to 16.0 on
+`Windows-x86-64` and `Linux-x86-64` under WSL.

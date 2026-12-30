@@ -43,6 +43,15 @@ VerificationTest[
   Head[Pikchr["box \"Gr\[UDoubleDot]\[SZ]e \|01f600\""]],
   Graphics, TestID -> "graphics-unicode"]
 
+(* The imported graphics must contain the labels, as outlines or as text. *)
+labelShapes[source_] := Count[Pikchr[source], _FilledCurve | _Text | _Inset, Infinity];
+
+VerificationTest[labelShapes["box \"Hello\""] > 0, True, TestID -> "label"]
+
+VerificationTest[labelShapes["box \"Hello\" mono"] > 0, True, TestID -> "label-monospace"]
+
+VerificationTest[labelShapes["box \"Hello\" bold italic"] > 0, True, TestID -> "label-bold-italic"]
+
 (* Import / Export *)
 tmp = CreateDirectory[];
 file = FileNameJoin[{tmp, "d.pikchr"}];

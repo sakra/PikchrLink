@@ -4,5 +4,5 @@
 root = ParentDirectory[DirectoryName[ExpandFileName[$InputFileName]]];
 Get[FileNameJoin[{root, "Kernel", "Build.wl"}]];
 library = PikchrLink`Private`buildLibrary[root];
-If[library === $Failed, Print["Build failed."]; Exit[1]];
+If[library === $Failed, Print["Build failed.", PikchrLink`Private`buildHint[]]; Exit[1]];
 Print["Built ", library];

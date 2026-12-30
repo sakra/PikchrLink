@@ -1,7 +1,7 @@
 BeginPackage["PikchrLink`"];
 
 Pikchr::usage = "Pikchr[source] renders Pikchr source (a string or File[...]) as graphics.";
-Pikchr::build = "The PikchrLink library could not be compiled or loaded. Check that a C compiler is installed; see CCompilers[] in the CCompilerDriver package.";
+Pikchr::build = "The PikchrLink library could not be compiled or loaded. Check that a C compiler is installed; see CCompilers[] in the CCompilerDriver package.`1`";
 PikchrSVG::usage = "PikchrSVG[source] converts Pikchr source (a string or File[...]) to an SVG string.";
 
 Begin["`Private`"];
@@ -12,7 +12,7 @@ Needs["PikchrLink`Formats`"];
 
 (* Compile for this platform on loading, if needed. *)
 If[libraryOutdatedQ[$root],
-  If[buildLibrary[$root] === $Failed, Message[Pikchr::build]]
+  If[buildLibrary[$root] === $Failed, Message[Pikchr::build, buildHint[]]]
 ];
 
 Options[PikchrSVG] = {"DarkMode" -> False, "CSSClass" -> None};
@@ -46,7 +46,7 @@ loadOrRebuild[] :=
     function = loadRender[library];
     If[function =!= $Failed, Return[function]];
     If[buildLibrary[$root, library] =!= $Failed, function = loadRender[library]];
-    If[function === $Failed, Message[Pikchr::build]];
+    If[function === $Failed, Message[Pikchr::build, buildHint[]]];
     function
   ];
 
@@ -106,6 +106,28 @@ PikchrSVG[source_String, OptionsPattern[]] :=
     }]
   ];
 
+(* The SVG import on Linux drops text unless it names an installed font, and
+   Pikchr names none. Ask fontconfig, which also covers other font setups. *)
+installedFont[generic_, fallback_] :=
+  Replace[Quiet[RunProcess[{"fc-match", "-f", "%{family}", generic}]], {
+    KeyValuePattern[{"ExitCode" -> 0, "StandardOutput" -> families_String}] :>
+      First[StringCases[families, StartOfString ~~ RegularExpression["[A-Za-z0-9 _-]+"]], fallback],
+    _ -> fallback
+  }];
+
+serifFont := serifFont = installedFont["serif", "DejaVu Serif"];
+monospaceFont := monospaceFont = installedFont["monospace", "DejaVu Sans Mono"];
+
+nameFonts[svg_] := StringReplace[svg,
+  element : RegularExpression["<text [^>]*>"] :>
+    If[StringContainsQ[element, "font-family=\"monospace\""],
+      StringReplace[element, "font-family=\"monospace\"" -> "font-family=\"" <> monospaceFont <> "\""],
+      StringReplace[element, StartOfString ~~ "<text " -> "<text font-family=\"" <> serifFont <> "\" "]
+    ]];
+
+(* Windows and macOS import the SVG as it is. *)
+importableSVG[svg_] := If[$OperatingSystem === "Unix", nameFonts[svg], svg];
+
 Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
   Module[{dark, svg, graphics, background},
     dark = resolveDark[OptionValue["DarkMode"]];
@@ -114,7 +136,7 @@ Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
     graphics = If[StringStartsQ[svg, "<!-- empty pikchr diagram -->"],
       Graphics[{}],
       (* ImportString fails on non-ASCII text, so import the UTF-8 bytes. *)
-      Quiet[ImportByteArray[StringToByteArray[svg, "UTF-8"], {"SVG", "Graphics"}]]
+      Quiet[ImportByteArray[StringToByteArray[importableSVG[svg], "UTF-8"], {"SVG", "Graphics"}]]
     ];
     If[Head[graphics] =!= Graphics,
       Return[fail["PikchrImportError",

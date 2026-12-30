@@ -64,6 +64,16 @@ PikchrLink`Private`libraryOutdatedQ[root_] :=
       !FileExistsQ[library]]
   ];
 
+(* An explanation to add to a build error, or "". CCompilerDriver runs a batch
+   file from the current directory by its bare name, which Windows refuses if
+   this variable is set. It is a security setting, so it is left as it is. *)
+PikchrLink`Private`buildHint[] :=
+  If[$OperatingSystem === "Windows" &&
+     Environment["NoDefaultCurrentDirectoryInExePath"] =!= $Failed,
+    " The environment variable NoDefaultCurrentDirectoryInExePath is set, which stops the compiler from running. Remove it, then start Wolfram again.",
+    ""
+  ];
+
 (* Returns the library path, or $Failed. *)
 PikchrLink`Private`buildLibrary[root_] :=
   PikchrLink`Private`buildLibrary[root, PikchrLink`Private`libraryFile[root]];

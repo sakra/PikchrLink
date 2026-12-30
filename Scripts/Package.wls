@@ -6,7 +6,7 @@ Get[FileNameJoin[{root, "Kernel", "Build.wl"}]];
 
 If[PikchrLink`Private`libraryOutdatedQ[root] &&
    PikchrLink`Private`buildLibrary[root] === $Failed,
-  Print["Build failed."]; Exit[1]
+  Print["Build failed.", PikchrLink`Private`buildHint[]]; Exit[1]
 ];
 
 (* Stage only the paclet's own files, to keep .git and the tests out. *)

@@ -2,7 +2,7 @@
 
 PikchrLink is a Wolfram Language interface to the [Pikchr](https://pikchr.org/) markup language for diagrams in technical documentation.
 
-This is an early prototype, built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`. The tests also pass with Wolfram 13.3, 14.0, 14.3, 15.0 and 16.0 on `MacOSX-ARM64`, and with Wolfram Engine 14.3 and 15.0 on `Linux-ARM64`. On Linux it was tested without the notebook front end, so display in notebooks has not been checked there.
+This is an early prototype, built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`. The tests also pass with Wolfram 13.3, 14.0, 14.3, 15.0 and 16.0 on `MacOSX-ARM64`, and with Wolfram Engine 14.3 and 15.0 on `Linux-ARM64`. They also pass with Wolfram 13.3, 14.0, 14.1, 14.2, 14.3, 15.0 and 16.0 on `Windows-x86-64`, and with the same versions on `Linux-x86-64` under WSL (Ubuntu). With these versions, the example notebook also evaluates without messages in the notebook front end on Windows and on Linux under WSL.
 
 ## Installation
 
@@ -19,6 +19,8 @@ Or clone the repository and load it as described under Usage.
 
 - Wolfram Language (`PacletInfo.wl` declares 13.0+, not yet verified below 13.3)
 - A C compiler that `CCompilerDriver` can find
+- On Windows, the environment variable `NoDefaultCurrentDirectoryInExePath` must not be set while the library is compiled. With it, the build fails with `'PikchrLink.bat' is not recognized`. Some tools set it in the shells they start.
+- On Linux, an installed font for the labels. `Pikchr` uses the default serif and monospace fonts that `fc-match` reports, or DejaVu if `fc-match` is not available.
 
 Pikchr does not need to be installed. Its source, `CSource/pikchr.c`, is compiled into the paclet's library.
 
