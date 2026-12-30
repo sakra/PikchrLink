@@ -247,16 +247,48 @@ function[name_, uri_, arguments_, description_] := Cell[TextData[{
   ButtonBox[name, BaseStyle -> "Link", ButtonData -> "paclet:PikchrLink/" <> uri],
   StyleBox[arguments, "InlineCode"], "  \[Dash]  ", description}], "GuideFunction"];
 
+webLink[label_, url_] := ButtonBox[label, BaseStyle -> "Hyperlink",
+  ButtonData -> {URL[url], None}, ButtonNote -> url];
+inlineWebLink[label_, url_] := webLink[label, url];
+prose[parts__] := Cell[TextData[{parts}], "Text"];
+heading[s_String] := Cell[s, "GuideFunctionsSection"];
+
+SetDirectory[CreateDirectory[]];
 write[{"Guides", "PikchrLink.nb"}, "Reference.nb", {
   Cell["PikchrLink", "GuideTitle"],
-  Cell["PikchrLink renders diagrams written in the Pikchr markup language. The library is compiled when the paclet is loaded, which requires a C compiler if no library for the platform is included.", "GuideAbstract"],
-  Cell["Rendering", "GuideFunctionsSection"],
-  function["Pikchr", "ref/Pikchr", "[source]", "render Pikchr source as graphics"],
-  function["PikchrSVG", "ref/PikchrSVG", "[source]", "convert Pikchr source to SVG"],
-  Cell["Files", "GuideFunctionsSection"],
-  function["\"Pikchr\"", "ref/format/Pikchr", "", "import and export .pikchr files"],
-  Cell["Symbolic diagrams", "GuideFunctionsSection"],
-  function["PikchrDiagram", "ref/PikchrDiagram", "[{statements}]", "symbolic representation of a diagram"],
+  Cell[TextData[{"PikchrLink renders diagrams written in ",
+    inlineWebLink["Pikchr", "https://pikchr.org/"],
+    ", a PIC-like markup language for diagrams in technical documentation by D. Richard Hipp. A diagram is described by a few lines of text, such as a box, an arrow and another box, and Pikchr works out where everything goes. PikchrLink turns that text into Wolfram graphics or SVG."}], "GuideAbstract"],
+  prose["Load the package. Pikchr is compiled into the paclet's library, so nothing else needs to be installed. If the paclet has no library for your platform, it is compiled when first loaded, which requires a C compiler."],
+  Cell[BoxData["Needs[\"PikchrLink`\"]"], "Input"],
+
+  heading["Rendering"],
+  function["Pikchr", "ref/Pikchr", "[source]", "render a source string or File[...] as Graphics"],
+  function["PikchrSVG", "ref/PikchrSVG", "[source]", "convert a source string or File[...] to an SVG string"],
+  prose["Objects follow each other in the current direction. Strings are labels, and attributes such as fill, dashed or fit change the appearance:"],
+  example["Pikchr[\"box \\\"Source\\\" fit; arrow; box \\\"Pikchr\\\" fit fill lightblue; arrow dashed; box \\\"Graphics\\\" fit\"]"],
+  prose["Dark mode follows the appearance of the notebook, and can be set with the option \"DarkMode\". Invalid source gives a Failure that shows where Pikchr stopped."],
+
+  heading["Files"],
+  function["\"Pikchr\"", "ref/format/Pikchr", "", "Import and Export of .pikchr files"],
+  prose["An installed paclet registers the format when the kernel starts:"],
+  example["Export[\"flow.pikchr\", \"circle \\\"start\\\"; arrow; box \\\"work\\\"\"]"],
+  example["Import[\"flow.pikchr\"]"],
+
+  heading["Symbolic diagrams"],
+  function["PikchrDiagram", "ref/PikchrDiagram", "[{statements}]", "a diagram as a Wolfram expression"],
   function["ToPikchrString", "ref/ToPikchrString", "[diagram]", "convert a symbolic diagram to Pikchr source"],
+  prose["Diagrams can also be built from expressions, for example generated from data. Containers, variables and macros are supported:"],
+  Cell[BoxData["Needs[\"PikchrLink`SymbolicPikchr`\"]"], "Input"],
+  example["Pikchr[PikchrDiagram[Riffle[Table[PikchrBox[name, \"Fit\" -> True], {name, {\"read\", \"transform\", \"write\"}}], PikchrArrow[]]]]"],
+
+  heading["About the Pikchr language"],
+  prose["The basic objects are box, circle, ellipse, oval, cylinder, file, diamond, line, arrow, spline, arc, dot, move and text. They can be named, placed relative to one another and sized with expressions and variables. The language is described on ", inlineWebLink["pikchr.org", "https://pikchr.org/"], "."],
+
+  Cell["Related Links", "GuideRelatedLinksSection"],
+  Cell[TextData[{webLink["Pikchr home page", "https://pikchr.org/"]}], "GuideRelatedLinks"],
+  Cell[TextData[{webLink["Pikchr user manual", "https://pikchr.org/home/doc/trunk/doc/userman.md"]}], "GuideRelatedLinks"],
+  Cell[TextData[{webLink["Pikchr examples", "https://pikchr.org/home/doc/trunk/doc/examples.md"]}], "GuideRelatedLinks"],
   metadata["Guide", "guide/PikchrLink"]
 }];
+DeleteFile["flow.pikchr"];
