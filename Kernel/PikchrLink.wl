@@ -164,12 +164,53 @@ importableSVG[svg_] := If[$OperatingSystem === "Unix", nameFonts[svg], svg];
    which cuts it off. So import without them, and apply them as the image size. *)
 sizeAttributes = RegularExpression[" width=\"([0-9.]+)\" height=\"([0-9.]+)\""];
 
+(* The regular expressions below only capture digits and dots, so evaluating
+   what they capture is safe. *)
+decimal[s_String] := ToExpression[s];
+
+(* The SVG import ignores stroke-dasharray. It does keep stroke widths, so each
+   dash pattern gets a width of its own, differing by less than can be seen, and
+   the dashing is added to the shapes that have that width. *)
+dashedStroke = RegularExpression[
+  "stroke-width:([0-9.]+);([^\"]*?stroke-dasharray:([0-9.,]+);)"];
+
+(* Returns the marked SVG and a list of {marked width, dash lengths}. *)
+markDashes[svg_] :=
+  Module[{patterns, widths},
+    patterns = DeleteDuplicates[StringCases[svg, dashedStroke :> {"$1", "$3"}]];
+    widths = Association @ MapIndexed[
+      #1 -> decimal[First[#1]] (1 + First[#2]/10000.) &, patterns];
+    {StringReplace[svg, dashedStroke :>
+       "stroke-width:" <> ToString[CForm[widths[{"$1", "$3"}]]] <> ";$2"],
+     {widths[#], decimal /@ StringSplit[Last[#], ","]} & /@ patterns}
+  ];
+
+(* Widths and lengths in the graphics are fractions of the viewBox width. *)
+restoreDashes[graphics_, {}, _] := graphics;
+restoreDashes[graphics_, dashes_, width_] :=
+  graphics /. style : Style[primitives_, directives__] :>
+    With[{found = Cases[{directives}, Thickness[t_] :> t width, {1, 2}]},
+      With[{dash = SelectFirst[dashes, Function[d, AnyTrue[found, Abs[# - First[d]] < 0.00002 &]]]},
+        (* Arrowheads and labels carry a width too, but have no outline. *)
+        If[MissingQ[dash] || (FreeQ[primitives, JoinedCurve] && FreeQ[{directives}, EdgeForm]), style,
+          If[FreeQ[{directives}, EdgeForm],
+            Style[primitives, directives, Dashing[Last[dash]/width]],
+            Style[primitives, directives, EdgeForm[Dashing[Last[dash]/width]]]
+          ]
+        ]
+      ]
+    ];
+
 importSVGGraphics[svg_] :=
-  Module[{tag, size, graphics},
+  Module[{tag, size, marked, dashes, viewWidth, graphics},
     tag = First[StringCases[svg, StartOfString ~~ Shortest["<svg" ~~ ___ ~~ ">"]], ""];
     size = StringCases[tag, sizeAttributes :> {FromDigits["$1"], FromDigits["$2"]}];
+    {marked, dashes} = markDashes[svg];
+    viewWidth = First[StringCases[tag, "viewBox=\"0 0 " ~~ w : NumberString :>
+      decimal[w]], 1];
     graphics = Quiet[ImportByteArray[StringToByteArray[
-      StringReplace[importableSVG[svg], sizeAttributes -> "", 1], "UTF-8"], {"SVG", "Graphics"}]];
+      StringReplace[importableSVG[marked], sizeAttributes -> "", 1], "UTF-8"], {"SVG", "Graphics"}]];
+    If[Head[graphics] === Graphics, graphics = restoreDashes[graphics, dashes, viewWidth]];
     If[size === {} || Head[graphics] =!= Graphics, graphics,
       Show[graphics, ImageSize -> First[size]]]
   ];

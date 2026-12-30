@@ -201,3 +201,24 @@ VerificationTest[
     {f, {"0.5", "2"}}],
   {0.5, 2.},
   SameTest -> (Max[Abs[#1 - #2]] < 0.02 &), TestID -> "scale-sets-image-size"]
+
+(* Dashed and dotted lines *)
+dashings[source_] := Cases[Pikchr[source, "DarkMode" -> False], Dashing[d_] :> d, Infinity];
+
+VerificationTest[
+  Length[dashings[#]] & /@ {"line dashed", "arrow dotted", "box dashed", "box rad 5px dotted",
+    "circle dashed fill yellow", "ellipse dashed", "cylinder dashed", "spline right then down dashed",
+    "arc dashed"},
+  ConstantArray[1, 9], TestID -> "dashed-shapes"]
+
+VerificationTest[dashings["box; arrow; circle"], {}, TestID -> "solid-shapes"]
+
+VerificationTest[
+  Length[dashings["line dashed; line; line dotted; line dashed 0.2"]],
+  3, TestID -> "only-dashed-lines"]
+
+(* Dash lengths are relative to the width of the diagram. *)
+VerificationTest[
+  Module[{d = dashings["line dashed; line dotted"]},
+    d[[1, 1]] > d[[2, 1]] && 0 < d[[2, 1]] < 0.05],
+  True, TestID -> "dash-lengths"]
