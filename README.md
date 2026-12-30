@@ -13,7 +13,7 @@ Pikchr does not need to be installed. Its source, `CSource/pikchr.c`, is compile
 
 ## Build
 
-The paclet compiles its library when it is loaded, if there is none for your platform yet or the C sources are newer. The first load therefore takes a little longer, and the paclet directory must be writable.
+The paclet compiles its library when it is loaded, if there is none for your platform yet or the C sources are newer. The first load therefore takes a little longer. If the paclet directory is read-only, the library goes to `ApplicationData/PikchrLink/` under `$UserBaseDirectory` instead, in a directory named after a hash of the sources. Old directories there are not removed.
 
 To rebuild by hand, run this from the repository root:
 

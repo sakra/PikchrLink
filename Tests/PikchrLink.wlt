@@ -112,3 +112,25 @@ VerificationTest[
 VerificationTest[
   Pikchr[File[DirectoryName[$TestFileName]]]["Tag"],
   "PikchrFileNotFound", TestID -> "directory-as-file"]
+
+(* A paclet that cannot be written to uses a library in the user directory.
+   Permissions are changed with chmod, so this does not run on Windows. *)
+If[$OperatingSystem =!= "Windows",
+  locked = CreateDirectory[];
+  CopyDirectory[
+    FileNameJoin[{ParentDirectory[DirectoryName[$TestFileName]], "CSource"}],
+    FileNameJoin[{locked, "CSource"}]];
+  RunProcess[{"chmod", "a-w", locked}];
+
+  VerificationTest[
+    StringStartsQ[PikchrLink`Private`libraryFile[locked], $UserBaseDirectory],
+    True, TestID -> "read-only-uses-user-directory"];
+
+  RunProcess[{"chmod", "u+w", locked}];
+
+  VerificationTest[
+    PikchrLink`Private`libraryFile[locked],
+    PikchrLink`Private`bundledLibrary[locked], TestID -> "writable-uses-paclet"];
+
+  DeleteDirectory[locked, DeleteContents -> True]
+]

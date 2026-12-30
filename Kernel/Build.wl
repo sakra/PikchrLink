@@ -1,18 +1,58 @@
 (* Compiles the PikchrLink library. Used when the paclet loads and by
    Scripts/Build.wls. *)
 
-PikchrLink`Private`libraryFile[root_] := FileNameJoin[{root, "LibraryResources", $SystemID,
-  "PikchrLink." <> Switch[$OperatingSystem, "MacOSX", "dylib", "Windows", "dll", _, "so"]}];
+PikchrLink`Private`libraryName = "PikchrLink." <>
+  Switch[$OperatingSystem, "MacOSX", "dylib", "Windows", "dll", _, "so"];
 
 PikchrLink`Private`sourceFiles[root_] :=
   FileNameJoin[{root, "CSource", #}] & /@ {"PikchrLink.c", "pikchr.c"};
 
-(* True if there is no library for this platform, or a source is newer. *)
+(* The library inside the paclet. *)
+PikchrLink`Private`bundledLibrary[root_] :=
+  FileNameJoin[{root, "LibraryResources", $SystemID, PikchrLink`Private`libraryName}];
+
+(* The library for a paclet that cannot be written to. The directory is named
+   after the sources, so that changed sources are compiled again. *)
+PikchrLink`Private`userLibrary[root_] := FileNameJoin[{$UserBaseDirectory,
+  "ApplicationData", "PikchrLink",
+  Hash[StringJoin[ReadString /@ PikchrLink`Private`sourceFiles[root]], "SHA256", "HexString"],
+  $SystemID, PikchrLink`Private`libraryName}];
+
+(* True if the paclet has a library that is not older than the sources. *)
+PikchrLink`Private`bundledCurrentQ[root_] :=
+  With[{library = PikchrLink`Private`bundledLibrary[root]},
+    FileExistsQ[library] &&
+    NoneTrue[PikchrLink`Private`sourceFiles[root],
+      AbsoluteTime[FileDate[#]] > AbsoluteTime[FileDate[library]] &]
+  ];
+
+PikchrLink`Private`writableQ[directory_] :=
+  Quiet[
+    Module[{probe = FileNameJoin[{directory, "write-test-" <> CreateUUID[]}], stream},
+      If[!DirectoryQ[directory],
+        CreateDirectory[directory, CreateIntermediateDirectories -> True]];
+      stream = OpenWrite[probe];
+      If[Head[stream] === OutputStream,
+        Close[stream]; DeleteFile[probe]; True,
+        False]
+    ]
+  ];
+
+(* The library to load or build: the paclet's own if it is current or can be
+   rebuilt, otherwise the one in the user directory. *)
+PikchrLink`Private`libraryFile[root_] :=
+  If[PikchrLink`Private`bundledCurrentQ[root] ||
+     PikchrLink`Private`writableQ[DirectoryName[PikchrLink`Private`bundledLibrary[root]]],
+    PikchrLink`Private`bundledLibrary[root],
+    PikchrLink`Private`userLibrary[root]
+  ];
+
+(* True if the library to load still has to be built. *)
 PikchrLink`Private`libraryOutdatedQ[root_] :=
   With[{library = PikchrLink`Private`libraryFile[root]},
-    !FileExistsQ[library] ||
-    AnyTrue[PikchrLink`Private`sourceFiles[root],
-      AbsoluteTime[FileDate[#]] > AbsoluteTime[FileDate[library]] &]
+    If[library === PikchrLink`Private`bundledLibrary[root],
+      !PikchrLink`Private`bundledCurrentQ[root],
+      !FileExistsQ[library]]
   ];
 
 (* Returns the library path, or $Failed. *)
