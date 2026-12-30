@@ -75,7 +75,7 @@ Pikchr[File["diagram.pikchr"]]
 
 ### Import and Export
 
-After ``Needs["PikchrLink`"]``, `.pikchr` files work with `Import` and `Export`:
+Once the paclet is installed, `.pikchr` files work with `Import` and `Export` without loading anything first. With `PacletDirectoryLoad`, call ``Needs["PikchrLink`"]`` first.
 
 ```wolfram
 Export["diagram.pikchr", "box \"Hello\""]        (* writes Pikchr source *)

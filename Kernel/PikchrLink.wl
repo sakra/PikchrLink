@@ -8,6 +8,7 @@ Begin["`Private`"];
 
 $root = DirectoryName[$InputFileName, 2];
 Get[FileNameJoin[{$root, "Kernel", "Build.wl"}]];
+Needs["PikchrLink`Formats`"];
 
 (* Compile for this platform on loading, if needed. *)
 If[libraryOutdatedQ[$root],
@@ -104,7 +105,7 @@ Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
     If[background === None, graphics, Show[graphics, Background -> background]]
   ];
 
-(* Import and Export format "Pikchr" for .pikchr files. *)
+(* Import and Export of .pikchr files; registered in Formats.wl. *)
 readSource[path_] :=
   Module[{bytes = ReadByteArray[path]},
     If[bytes === EndOfFile, "", ByteArrayToString[bytes, "UTF-8"]]
@@ -123,22 +124,6 @@ exportSource[path_, source_String, ___] :=
     Close[stream]
   ];
 exportSource[_, data_, ___] := (Message[Export::type, Head[data], "Pikchr"]; $Failed);
-
-ImportExport`RegisterImport["Pikchr",
-  {"Source" :> importSource, "SVGString" :> importSVG, importGraphics},
-  "AvailableElements" -> {"Graphics", "Source", "SVGString"},
-  "DefaultElement" -> "Graphics",
-  "Options" -> {"DarkMode", "CSSClass"}
-];
-ImportExport`RegisterExport["Pikchr", exportSource];
-
-(* Recognize the .pikchr extension. RegisterFormat's "Extensions" option is not
-   picked up in Wolfram 16.0, so this uses an internal function. If that goes
-   away, the format has to be named explicitly. *)
-FileFormat;
-If[Names["FileFormatDump`UpdateFileNamePatterns"] =!= {},
-  FileFormatDump`UpdateFileNamePatterns["Pikchr", {"*.pikchr"}]
-];
 
 End[];
 EndPackage[];

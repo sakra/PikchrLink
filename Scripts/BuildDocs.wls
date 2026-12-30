@@ -129,7 +129,7 @@ write[{"ReferencePages", "Symbols", "PikchrSVG.nb"}, "Reference.nb", {
 SetDirectory[CreateDirectory[]];
 write[{"ReferencePages", "Formats", "Pikchr.nb"}, "Reference.nb", {
   Cell["Pikchr", "ObjectName"],
-  note["Import and export of ", code[".pikchr"], " files. The format is registered by ", code["Needs[\"PikchrLink`\"]"], "."],
+  note["Import and export of ", code[".pikchr"], " files. An installed paclet registers the format at kernel startup, so no ", code["Needs"], " is required."],
   note[code["Import"], " elements: ", code["\"Graphics\""], " (default), ", code["\"Source\""], " and ", code["\"SVGString\""], "."],
   note[code["Export"], " writes Pikchr source strings. Graphics cannot be exported."],
   note["Recognizing the file extension relies on an internal Wolfram function. The format can always be named: ", code["Import[file, \"Pikchr\"]"], "."],
