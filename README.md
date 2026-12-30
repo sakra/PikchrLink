@@ -6,23 +6,11 @@ This is an early prototype, built and tested on `MacOSX-x86-64` and `Linux-x86-6
 
 ## Installation
 
-Download `PikchrLink-0.1.0-prerelease.paclet` from the [v0.1.0-prerelease release](https://github.com/sakra/PikchrLink/releases/tag/v0.1.0-prerelease) and install the file:
-
-```wolfram
-PacletInstall["/path/to/PikchrLink-0.1.0-prerelease.paclet"]
-Needs["PikchrLink`"]
-```
-
-While the repository is private, downloading needs access to it, for example with the [GitHub CLI](https://cli.github.com/):
-
-```sh
-gh release download v0.1.0-prerelease -R sakra/PikchrLink
-```
-
-Once the repository is public, `PacletInstall` can also install directly from the release:
+Install the paclet from the [v0.1.0-prerelease release](https://github.com/sakra/PikchrLink/releases/tag/v0.1.0-prerelease):
 
 ```wolfram
 PacletInstall["https://github.com/sakra/PikchrLink/releases/download/v0.1.0-prerelease/PikchrLink-0.1.0-prerelease.paclet"]
+Needs["PikchrLink`"]
 ```
 
 Or clone the repository and load it as described under Usage.
@@ -66,7 +54,7 @@ To create an installable paclet archive:
 wolframscript -file Scripts/Package.wls
 ```
 
-This writes `build/PikchrLink-<version>.paclet`, replacing an existing archive of the same version. It also indexes the documentation for search, which only the installed paclet has. It contains the library for the current platform only; other platforms compile it on first load. Install it with `PacletInstall`:
+This writes `build/PikchrLink-<version>.paclet`, replacing an existing archive of the same version. It also indexes the documentation for search, which only the installed paclet has. It contains the library for the current platform, and on a Mac for both Intel and Apple Silicon; other platforms compile it on first load. Install it with `PacletInstall`:
 
 ```wolfram
 PacletInstall["/path/to/PikchrLink/build/PikchrLink-0.1.0-prerelease.paclet"]
