@@ -143,3 +143,9 @@ If[$OperatingSystem =!= "Windows",
 
   DeleteDirectory[locked, DeleteContents -> True]
 ]
+
+(* Wolfram's own arrows become Unicode arrows *)
+VerificationTest[
+  With[{svg = PikchrSVG["box \"\[Rule]|\[RuleDelayed]|\[TwoWayRule]|\[Implies]|\[DirectedEdge]|\[Function]\""]},
+    StringContainsQ[svg, "\[RightArrow]|:\[RightArrow]|\[LeftRightArrow]|\[DoubleRightArrow]|\[RightArrow]|\[RightTeeArrow]"]],
+  True, TestID -> "wolfram-arrows"]

@@ -80,6 +80,13 @@ PikchrSVG[File[path_String], opts : OptionsPattern[]] :=
     PikchrSVG[If[bytes === EndOfFile, "", ByteArrayToString[bytes, "UTF-8"]], opts]
   ];
 
+(* Wolfram has arrows of its own in the private use area, which fonts do not
+   have. They are replaced by the Unicode arrows that look like them, which Pikchr
+   also accepts as arrowheads. *)
+arrows = {"\[Rule]" -> "\[RightArrow]", "\[RuleDelayed]" -> ":\[RightArrow]",
+  "\[TwoWayRule]" -> "\[LeftRightArrow]", "\[Implies]" -> "\[DoubleRightArrow]",
+  "\[DirectedEdge]" -> "\[RightArrow]", "\[Function]" -> "\[RightTeeArrow]"};
+
 PikchrSVG[source_String, OptionsPattern[]] :=
   Module[{class, dark, result},
     class = Replace[OptionValue["CSSClass"], None -> ""];
@@ -94,7 +101,7 @@ PikchrSVG[source_String, OptionsPattern[]] :=
       Return[fail["PikchrInvalidSource", "Source contains a NUL character."]]];
     If[!FileExistsQ[libraryFile[$root]],
       Return[fail["PikchrLibraryError", "The PikchrLink library is not built."]]];
-    result = render[source, class, Boole[dark]];
+    result = render[StringReplace[source, arrows], class, Boole[dark]];
     Replace[result, {
       Developer`DataStore[w_Integer, _, message_String] /; w < 0 :>
         (* The caret in the message only lines up in a monospaced font. *)

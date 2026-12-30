@@ -12,6 +12,7 @@ First release.
   built by a newer Wolfram version
 - On Linux, labels use the DejaVu fonts when installed, so that bold and
   monospace labels show as such
+- Wolfram's own arrow characters, such as `\[Rule]`, are shown as Unicode arrows
 - Documentation pages and an example notebook
 
 Built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`

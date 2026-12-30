@@ -132,6 +132,8 @@ Other tags include `"PikchrFileNotFound"`, `"PikchrInvalidOption"`, and `"Pikchr
 
 HTML entities in labels, such as `&rarr;`, are converted to numeric character references so that the SVG is valid XML.
 
+Wolfram's own arrow characters, such as `\[Rule]` and `\[Implies]`, are replaced by the corresponding Unicode arrows, because fonts do not contain them.
+
 Pikchr writes spaces inside labels as non-breaking spaces. Keep this in mind when searching the SVG for label text.
 
 ## Example notebook
