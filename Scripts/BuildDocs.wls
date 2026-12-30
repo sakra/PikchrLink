@@ -9,7 +9,7 @@ Needs["PikchrLink`SymbolicPikchr`"];
 
 (* ---- cell helpers ---- *)
 link[name_, uri_] := Cell[BoxData[ButtonBox[name, BaseStyle -> "Link",
-  ButtonData -> "paclet:SaschaKratky/PikchrLink/" <> uri]], "InlineFormula"];
+  ButtonData -> "paclet:PikchrLink/" <> uri]], "InlineFormula"];
 pikchr = link["Pikchr", "ref/Pikchr"];
 pikchrSVG = link["PikchrSVG", "ref/PikchrSVG"];
 format = link["\"Pikchr\"", "ref/format/Pikchr"];
@@ -42,16 +42,16 @@ seeAlso[links__] := group[{Cell["See Also", "SeeAlsoSection"],
 metadata[type_, uri_, context_ : "PikchrLink`"] := group[{Cell["Metadata", "MetadataSection"],
   Cell["Categorization", "CategorizationSection"],
   Cell[type, "Categorization"], Cell["PikchrLink", "Categorization"],
-  Cell[context, "Categorization"], Cell["SaschaKratky/PikchrLink/" <> uri, "Categorization"]}, Closed];
+  Cell[context, "Categorization"], Cell["PikchrLink/" <> uri, "Categorization"]}, Closed];
 
 (* Page summaries for the search index. *)
 summaries = <|
-  "SaschaKratky/PikchrLink/ref/ToPikchrString" -> "ToPikchrString converts a symbolic Pikchr expression to Pikchr source.",
-  "SaschaKratky/PikchrLink/ref/PikchrDiagram" -> "PikchrDiagram is the symbolic representation of a Pikchr diagram.",
-  "SaschaKratky/PikchrLink/ref/Pikchr" -> "Pikchr renders Pikchr diagram source as graphics.",
-  "SaschaKratky/PikchrLink/ref/PikchrSVG" -> "PikchrSVG converts Pikchr diagram source to an SVG string.",
-  "SaschaKratky/PikchrLink/ref/format/Pikchr" -> "Import and export of .pikchr diagram files.",
-  "SaschaKratky/PikchrLink/guide/PikchrLink" -> "Render diagrams written in the Pikchr markup language."
+  "PikchrLink/ref/ToPikchrString" -> "ToPikchrString converts a symbolic Pikchr expression to Pikchr source.",
+  "PikchrLink/ref/PikchrDiagram" -> "PikchrDiagram is the symbolic representation of a Pikchr diagram.",
+  "PikchrLink/ref/Pikchr" -> "Pikchr renders Pikchr diagram source as graphics.",
+  "PikchrLink/ref/PikchrSVG" -> "PikchrSVG converts Pikchr diagram source to an SVG string.",
+  "PikchrLink/ref/format/Pikchr" -> "Import and export of .pikchr diagram files.",
+  "PikchrLink/guide/PikchrLink" -> "Render diagrams written in the Pikchr markup language."
 |>;
 
 (* Documentation Center search takes titles and links from this metadata. *)
@@ -62,7 +62,7 @@ searchMetadata[cells_] :=
     uri = Last[categories];
     {"context" -> categories[[3]], "keywords" -> {title, "PikchrLink", "Pikchr", "diagram"},
      "title" -> title, "type" -> type, "uri" -> uri, "summary" -> summaries[uri],
-     "paclet" -> "SaschaKratky/PikchrLink", "label" -> "PikchrLink", "index" -> True, "language" -> "en"}
+     "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, "language" -> "en"}
   ];
 
 write[path_List, stylesheet_, cells_List] :=
@@ -70,7 +70,7 @@ write[path_List, stylesheet_, cells_List] :=
     If[!DirectoryQ[DirectoryName[file]],
       CreateDirectory[DirectoryName[file], CreateIntermediateDirectories -> True]];
     Put[Notebook[cells,
-      TaggingRules -> {"Paclet" -> "SaschaKratky/PikchrLink", "Metadata" -> searchMetadata[cells]},
+      TaggingRules -> {"Paclet" -> "PikchrLink", "Metadata" -> searchMetadata[cells]},
       StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, stylesheet]], file];
     Print["Wrote ", file]
   ];

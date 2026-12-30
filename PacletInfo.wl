@@ -1,6 +1,5 @@
 PacletObject[<|
-  "Name" -> "SaschaKratky/PikchrLink",
-  "PublisherID" -> "SaschaKratky",
+  "Name" -> "PikchrLink",
   "Creator" -> "Sascha Kratky",
   "License" -> "MIT",
   "Version" -> "0.1.0",

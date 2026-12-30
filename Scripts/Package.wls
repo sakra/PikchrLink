@@ -1,5 +1,5 @@
 #!/usr/bin/env wolframscript
-(* Packages PikchrLink as build/SaschaKratky__PikchrLink-<version>.paclet, including the library
+(* Packages PikchrLink as build/PikchrLink-<version>.paclet, including the library
    for the current platform. An existing archive of that version is replaced. *)
 root = ParentDirectory[DirectoryName[ExpandFileName[$InputFileName]]];
 Get[FileNameJoin[{root, "Kernel", "Build.wl"}]];

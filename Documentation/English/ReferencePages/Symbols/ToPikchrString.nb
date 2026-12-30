@@ -97,23 +97,23 @@ expression: \
   Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
      Cell[TextData[{Cell[BoxData[ButtonBox["PikchrDiagram", 
            BaseStyle -> "Link", ButtonData -> 
-            "paclet:SaschaKratky/PikchrLink/ref/PikchrDiagram"]], 
-         "InlineFormula"], " \[FilledVerySmallSquare] ", 
-        Cell[BoxData[ButtonBox["Pikchr", BaseStyle -> "Link", 
-           ButtonData -> "paclet:SaschaKratky/PikchrLink/ref/Pikchr"]], 
-         "InlineFormula"]}], "SeeAlso"]}, Open]], 
+            "paclet:PikchrLink/ref/PikchrDiagram"]], "InlineFormula"], 
+        " \[FilledVerySmallSquare] ", Cell[BoxData[ButtonBox["Pikchr", 
+           BaseStyle -> "Link", ButtonData -> 
+            "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"]}], 
+      "SeeAlso"]}, Open]], 
   Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
      Cell["Categorization", "CategorizationSection"], 
      Cell["Symbol", "Categorization"], Cell["PikchrLink", "Categorization"], 
      Cell["PikchrLink`SymbolicPikchr`", "Categorization"], 
-     Cell["SaschaKratky/PikchrLink/ref/ToPikchrString", "Categorization"]}, 
-    Closed]]}, TaggingRules -> {"Paclet" -> "SaschaKratky/PikchrLink", 
+     Cell["PikchrLink/ref/ToPikchrString", "Categorization"]}, Closed]]}, 
+ TaggingRules -> {"Paclet" -> "PikchrLink", 
    "Metadata" -> {"context" -> "PikchrLink`SymbolicPikchr`", 
      "keywords" -> {"ToPikchrString", "PikchrLink", "Pikchr", "diagram"}, 
      "title" -> "ToPikchrString", "type" -> "Symbol", 
-     "uri" -> "SaschaKratky/PikchrLink/ref/ToPikchrString", 
+     "uri" -> "PikchrLink/ref/ToPikchrString", 
      "summary" -> 
       "ToPikchrString converts a symbolic Pikchr expression to Pikchr \
-source.", "paclet" -> "SaschaKratky/PikchrLink", "label" -> "PikchrLink", 
-     "index" -> True, "language" -> "en"}}, 
- StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]
+source.", "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, 
+     "language" -> "en"}}, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
+   "Reference.nb"]]
