@@ -184,3 +184,20 @@ VerificationTest[
   "box \"a\"\n", TestID -> "byte-order-mark-source"]
 
 DeleteDirectory[encodingDirectory, DeleteContents -> True];
+
+(* "scale" changes the size of the image, without cutting off the diagram *)
+extent[g_] := Differences /@ PlotRange[g];
+scaled[factor_] := Pikchr["scale = " <> factor <> "\nbox; arrow; box", "DarkMode" -> False];
+unscaled = Pikchr["box; arrow; box", "DarkMode" -> False];
+
+VerificationTest[
+  {extent[scaled["0.5"]], extent[scaled["2"]]},
+  {extent[unscaled], extent[unscaled]},
+  SameTest -> (Max[Abs[Flatten[#1 - #2]]] < 1 &), TestID -> "scale-keeps-content"]
+
+VerificationTest[
+  Table[
+    First[ImageSize /. Options[scaled[f], ImageSize]] / First[Flatten[extent[unscaled]]],
+    {f, {"0.5", "2"}}],
+  {0.5, 2.},
+  SameTest -> (Max[Abs[#1 - #2]] < 0.02 &), TestID -> "scale-sets-image-size"]

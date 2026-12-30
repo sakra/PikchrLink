@@ -159,6 +159,21 @@ nameFonts[svg_] := StringReplace[svg,
 (* Windows and macOS import the SVG as it is. *)
 importableSVG[svg_] := If[$OperatingSystem === "Unix", nameFonts[svg], svg];
 
+(* With "scale" set, Pikchr adds a width and height that differ from the viewBox.
+   The SVG import takes them as the drawing area without scaling the content,
+   which cuts it off. So import without them, and apply them as the image size. *)
+sizeAttributes = RegularExpression[" width=\"([0-9.]+)\" height=\"([0-9.]+)\""];
+
+importSVGGraphics[svg_] :=
+  Module[{tag, size, graphics},
+    tag = First[StringCases[svg, StartOfString ~~ Shortest["<svg" ~~ ___ ~~ ">"]], ""];
+    size = StringCases[tag, sizeAttributes :> {FromDigits["$1"], FromDigits["$2"]}];
+    graphics = Quiet[ImportByteArray[StringToByteArray[
+      StringReplace[importableSVG[svg], sizeAttributes -> "", 1], "UTF-8"], {"SVG", "Graphics"}]];
+    If[size === {} || Head[graphics] =!= Graphics, graphics,
+      Show[graphics, ImageSize -> First[size]]]
+  ];
+
 Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
   Module[{dark, svg, graphics, background},
     dark = resolveDark[OptionValue["DarkMode"]];
@@ -167,7 +182,7 @@ Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
     graphics = If[StringStartsQ[svg, "<!-- empty pikchr diagram -->"],
       Graphics[{}],
       (* ImportString fails on non-ASCII text, so import the UTF-8 bytes. *)
-      Quiet[ImportByteArray[StringToByteArray[importableSVG[svg], "UTF-8"], {"SVG", "Graphics"}]]
+      importSVGGraphics[svg]
     ];
     If[Head[graphics] =!= Graphics,
       Return[fail["PikchrImportError",

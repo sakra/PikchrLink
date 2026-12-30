@@ -15,6 +15,7 @@ First release.
 - Wolfram's own arrow characters, such as `\[Rule]`, are shown as Unicode arrows
 - Warnings for files that are not UTF-8, and for an old library used after a
   failed rebuild
+- Diagrams that set `scale` are shown in full at the scaled size
 - Documentation pages and an example notebook
 
 Built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`
