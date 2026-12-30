@@ -108,15 +108,22 @@ PikchrSVG[source_String, OptionsPattern[]] :=
 
 (* The SVG import on Linux drops text unless it names an installed font, and
    Pikchr names none. Ask fontconfig, which also covers other font setups. *)
-installedFont[generic_, fallback_] :=
-  Replace[Quiet[RunProcess[{"fc-match", "-f", "%{family}", generic}]], {
+fontFamily[pattern_] :=
+  Replace[Quiet[RunProcess[{"fc-match", "-f", "%{family}", pattern}]], {
     KeyValuePattern[{"ExitCode" -> 0, "StandardOutput" -> families_String}] :>
-      First[StringCases[families, StartOfString ~~ RegularExpression["[A-Za-z0-9 _-]+"]], fallback],
-    _ -> fallback
+      First[StringCases[families, StartOfString ~~ RegularExpression["[A-Za-z0-9 _-]+"]], None],
+    _ -> None
   }];
 
-serifFont := serifFont = installedFont["serif", "DejaVu Serif"];
-monospaceFont := monospaceFont = installedFont["monospace", "DejaVu Sans Mono"];
+(* DejaVu has a separate file for each style. The import can lose bold with a
+   variable font, so the system default is only used without DejaVu. fc-match
+   answers with another family if the one asked for is not installed. *)
+installedFont[preferred_, generic_] :=
+  If[fontFamily[preferred] === preferred, preferred,
+    Replace[fontFamily[generic], None -> preferred]];
+
+serifFont := serifFont = installedFont["DejaVu Serif", "serif"];
+monospaceFont := monospaceFont = installedFont["DejaVu Sans Mono", "monospace"];
 
 nameFonts[svg_] := StringReplace[svg,
   element : RegularExpression["<text [^>]*>"] :>

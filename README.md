@@ -20,7 +20,7 @@ Or clone the repository and load it as described under Usage.
 - Wolfram Language (`PacletInfo.wl` declares 13.0+, not yet verified below 13.3)
 - A C compiler that `CCompilerDriver` can find
 - On Windows, the environment variable `NoDefaultCurrentDirectoryInExePath` must not be set while the library is compiled. With it, the build fails with `'PikchrLink.bat' is not recognized`. Some tools set it in the shells they start.
-- On Linux, an installed font for the labels. `Pikchr` uses the default serif and monospace fonts that `fc-match` reports, or DejaVu if `fc-match` is not available.
+- On Linux, an installed font for the labels. `Pikchr` uses DejaVu Serif and DejaVu Sans Mono if `fc-match` finds them, and otherwise the default serif and monospace fonts it reports. With a variable default font, such as Noto, bold labels can look regular, so installing the DejaVu fonts is recommended.
 
 Pikchr does not need to be installed. Its source, `CSource/pikchr.c`, is compiled into the paclet's library.
 
