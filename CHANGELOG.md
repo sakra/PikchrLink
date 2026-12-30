@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-prerelease (unreleased)
+## 0.1.0-prerelease (2026-12-30)
 
 First release.
 

@@ -6,11 +6,23 @@ This is an early prototype, built and tested on `MacOSX-x86-64` and `Linux-x86-6
 
 ## Installation
 
-Download the `.paclet` file of a release and install it:
+Download `PikchrLink-0.1.0-prerelease.paclet` from the [v0.1.0-prerelease release](https://github.com/sakra/PikchrLink/releases/tag/v0.1.0-prerelease) and install the file:
 
 ```wolfram
 PacletInstall["/path/to/PikchrLink-0.1.0-prerelease.paclet"]
 Needs["PikchrLink`"]
+```
+
+While the repository is private, downloading needs access to it, for example with the [GitHub CLI](https://cli.github.com/):
+
+```sh
+gh release download v0.1.0-prerelease -R sakra/PikchrLink
+```
+
+Once the repository is public, `PacletInstall` can also install directly from the release:
+
+```wolfram
+PacletInstall["https://github.com/sakra/PikchrLink/releases/download/v0.1.0-prerelease/PikchrLink-0.1.0-prerelease.paclet"]
 ```
 
 Or clone the repository and load it as described under Usage.
