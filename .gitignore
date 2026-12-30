@@ -47,3 +47,6 @@ credentials.json
 .mcp.json
 .codegraph/
 .agents/
+
+# built native libraries
+LibraryResources/

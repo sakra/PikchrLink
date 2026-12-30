@@ -1,3 +1,108 @@
 # PikchrLink
 
 PikchrLink is a Wolfram Language interface to the [Pikchr](https://pikchr.org/) markup language for diagrams in technical documentation.
+
+This is an early prototype. It has only been built and tested on `MacOSX-x86-64` with Wolfram 16.0.
+
+## Requirements
+
+- Wolfram Language (`PacletInfo.wl` declares 13.0+, not yet verified below 16.0)
+- A C compiler that `CCompilerDriver` can find
+
+Pikchr does not need to be installed. Its source, `CSource/pikchr.c`, is compiled into the paclet's library.
+
+## Build
+
+The paclet compiles its library when it is loaded, if there is none for your platform yet or the C sources are newer. The first load therefore takes a little longer, and the paclet directory must be writable.
+
+To rebuild by hand, run this from the repository root:
+
+```sh
+wolframscript -file Scripts/Build.wls
+```
+
+The library goes to `LibraryResources/<SystemID>/`. Restart the kernel before rebuilding a library that is already loaded.
+
+## Usage
+
+Load the paclet from your clone of the repository:
+
+```wolfram
+PacletDirectoryLoad["/path/to/PikchrLink"];
+Needs["PikchrLink`"];
+```
+
+`Pikchr` renders a diagram as `Graphics`:
+
+```wolfram
+Pikchr["arrow; box \"Hello\"; arrow"]
+```
+
+`PikchrSVG` returns the SVG as a string:
+
+```wolfram
+svg = PikchrSVG["box \"Hello\""];
+Export["hello.svg", svg, "Text", CharacterEncoding -> "UTF-8"]
+```
+
+Both functions also accept a file, which is read as UTF-8:
+
+```wolfram
+Pikchr[File["diagram.pikchr"]]
+```
+
+### Import and Export
+
+After ``Needs["PikchrLink`"]``, `.pikchr` files work with `Import` and `Export`:
+
+```wolfram
+Export["diagram.pikchr", "box \"Hello\""]        (* writes Pikchr source *)
+Import["diagram.pikchr"]                          (* Graphics *)
+Import["diagram.pikchr", "Source"]                (* Pikchr source *)
+Import["diagram.pikchr", "SVGString"]             (* SVG *)
+```
+
+The format name is `"Pikchr"`, for files with another extension. Only source strings can be exported; graphics cannot be converted to Pikchr. The element is called `"SVGString"` because `"SVG"` would be read as the SVG file format.
+
+Recognizing the `.pikchr` extension relies on an internal Wolfram function. If a future version drops it, name the format explicitly: `Import["diagram.pikchr", "Pikchr"]`.
+
+### Options
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `"DarkMode"` | `Automatic` for `Pikchr`, `False` for `PikchrSVG` | Invert colors for dark backgrounds |
+| `"CSSClass"` | `None` | `class` attribute of the `<svg>` element (letters, digits, `_`, `-`, spaces) |
+
+With `"DarkMode" -> Automatic`, the diagram follows the notebook's appearance, which comes from the Light/Dark setting in the Wolfram preferences (including "System setting"). It is decided when the cell is evaluated, so re-evaluate after switching. In scripts, without a notebook, `Automatic` means light. This also applies to `Import` of a `.pikchr` file.
+
+`Pikchr` also has a `Background` option. Its default, `Automatic`, adds a dark gray background in dark mode and none otherwise. Use `Background -> None` to keep dark-mode graphics transparent. The SVG from `PikchrSVG` is always transparent.
+
+```wolfram
+PikchrSVG["box \"Hello\"", "DarkMode" -> True, "CSSClass" -> "diagram"]
+```
+
+### Errors
+
+Problems are reported as a `Failure`. For invalid Pikchr source its tag is `"PikchrSyntaxError"`, and its message is the one from Pikchr:
+
+```wolfram
+result = PikchrSVG["box ("];
+result["Tag"]
+First[result["MessageParameters"]]
+```
+
+Other tags include `"PikchrFileNotFound"`, `"PikchrInvalidOption"`, and `"PikchrImportError"` when Wolfram cannot import the SVG, for example because a label contains control characters.
+
+HTML entities in labels, such as `&rarr;`, are converted to numeric character references so that the SVG is valid XML.
+
+Pikchr writes spaces inside labels as non-breaking spaces. Keep this in mind when searching the SVG for label text.
+
+## Tests
+
+Run in the Wolfram Language from the repository root:
+
+```wolfram
+TestReport["Tests/PikchrLink.wlt"]
+```
+
+For the Pikchr language itself, see the [Pikchr documentation](https://pikchr.org/home/doc/trunk/doc/userman.md).

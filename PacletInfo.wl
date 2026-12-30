@@ -1,0 +1,10 @@
+PacletObject[<|
+  "Name" -> "PikchrLink",
+  "Version" -> "0.1.0",
+  "WolframVersion" -> "13.0+",
+  "Description" -> "Wolfram Language interface to the Pikchr diagram language",
+  "Extensions" -> {
+    {"Kernel", "Root" -> "Kernel", "Context" -> "PikchrLink`"},
+    {"LibraryLink", "Root" -> "LibraryResources"}
+  }
+|>]

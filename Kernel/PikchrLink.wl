@@ -1,0 +1,144 @@
+BeginPackage["PikchrLink`"];
+
+Pikchr::usage = "Pikchr[source] renders Pikchr source (a string or File[...]) as graphics.";
+Pikchr::build = "The PikchrLink library could not be compiled. Check that a C compiler is installed; see CCompilers[] in the CCompilerDriver package.";
+PikchrSVG::usage = "PikchrSVG[source] converts Pikchr source (a string or File[...]) to an SVG string.";
+
+Begin["`Private`"];
+
+$root = DirectoryName[$InputFileName, 2];
+Get[FileNameJoin[{$root, "Kernel", "Build.wl"}]];
+
+(* Compile for this platform on loading, if needed. *)
+If[libraryOutdatedQ[$root],
+  If[buildLibrary[$root] === $Failed, Message[Pikchr::build]]
+];
+
+Options[PikchrSVG] = {"DarkMode" -> False, "CSSClass" -> None};
+Options[Pikchr] = {"DarkMode" -> Automatic, "CSSClass" -> None, Background -> Automatic};
+
+(* The appearance the front end shows for a notebook: its own LightDark setting or
+   the Preferences one, with "System setting" already resolved. *)
+darkNotebookQ[notebook_] := AbsoluteCurrentValue[notebook, LightDark] === "Dark";
+
+(* Without a notebook front end, such as in scripts, Automatic means light. *)
+resolveDark[Automatic] := TrueQ[$Notebooks] && darkNotebookQ[EvaluationNotebook[]];
+resolveDark[value_] := value;
+
+render := render = LibraryFunctionLoad[
+  libraryFile[$root], "pikchrRender",
+  {"UTF8String", "UTF8String", Integer}, "DataStore"
+];
+
+fail[tag_, message_] := Failure[tag, <|"MessageTemplate" -> "`1`", "MessageParameters" -> {message}|>];
+
+(* Pikchr copies HTML entities such as &nbsp; from labels into the SVG, but XML
+   only defines five of them. The others become numeric character references, and
+   unknown names are shown literally. *)
+xmlEntity[entity : "&amp;" | "&lt;" | "&gt;" | "&quot;" | "&apos;"] := entity;
+xmlEntity[entity_] :=
+  Module[{text},
+    text = First[Cases[
+      ImportString["<html><body><p>x" <> entity <> "x</p></body></html>", {"HTML", "XMLObject"}],
+      XMLElement["p", _, {content_String}] :> StringTake[content, {2, -2}],
+      Infinity], entity];
+    If[text === entity,
+      "&amp;" <> StringDrop[entity, 1],
+      StringJoin["&#" <> ToString[#] <> ";" & /@ ToCharacterCode[text]]]
+  ];
+fixEntities[svg_] := StringReplace[svg,
+  entity : RegularExpression["&[A-Za-z][A-Za-z0-9]*;"] :> xmlEntity[entity]];
+
+PikchrSVG[File[path_String], opts : OptionsPattern[]] :=
+  Module[{bytes},
+    If[FileType[path] =!= File, Return[fail["PikchrFileNotFound", "File not found: " <> path]]];
+    bytes = ReadByteArray[path];
+    If[!ByteArrayQ[bytes] && bytes =!= EndOfFile,
+      Return[fail["PikchrFileError", "File could not be read: " <> path]]];
+    PikchrSVG[If[bytes === EndOfFile, "", ByteArrayToString[bytes, "UTF-8"]], opts]
+  ];
+
+PikchrSVG[source_String, OptionsPattern[]] :=
+  Module[{class, dark, result},
+    class = Replace[OptionValue["CSSClass"], None -> ""];
+    dark = resolveDark[OptionValue["DarkMode"]];
+    (* The class name is inserted verbatim into the SVG, so restrict it. *)
+    If[!StringQ[class] || !StringMatchQ[class, RegularExpression["[A-Za-z0-9_ -]*"]],
+      Return[fail["PikchrInvalidOption", "Invalid \"CSSClass\" value."]]];
+    If[!BooleanQ[dark],
+      Return[fail["PikchrInvalidOption", "\"DarkMode\" must be True, False or Automatic."]]];
+    (* A NUL character would silently truncate the C string. *)
+    If[StringContainsQ[source, FromCharacterCode[0]],
+      Return[fail["PikchrInvalidSource", "Source contains a NUL character."]]];
+    If[!FileExistsQ[libraryFile[$root]],
+      Return[fail["PikchrLibraryError", "The PikchrLink library is not built."]]];
+    result = render[source, class, Boole[dark]];
+    Replace[result, {
+      Developer`DataStore[w_Integer, _, message_String] /; w < 0 :>
+        (* The caret in the message only lines up in a monospaced font. *)
+        Failure["PikchrSyntaxError", <|"MessageTemplate" -> "`1`",
+          "MessageParameters" -> {message},
+          "Message" -> Style[message, FontFamily -> "Source Code Pro"]|>],
+      Developer`DataStore[_, _, svg_String] :> fixEntities[svg],
+      _ :> fail["PikchrLibraryError", "The Pikchr library call failed."]
+    }]
+  ];
+
+Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
+  Module[{dark, svg, graphics, background},
+    dark = resolveDark[OptionValue["DarkMode"]];
+    svg = PikchrSVG[source, "DarkMode" -> dark, "CSSClass" -> OptionValue["CSSClass"]];
+    If[FailureQ[svg], Return[svg]];
+    graphics = If[StringStartsQ[svg, "<!-- empty pikchr diagram -->"],
+      Graphics[{}],
+      (* ImportString fails on non-ASCII text, so import the UTF-8 bytes. *)
+      Quiet[ImportByteArray[StringToByteArray[svg, "UTF-8"], {"SVG", "Graphics"}]]
+    ];
+    If[Head[graphics] =!= Graphics,
+      Return[fail["PikchrImportError",
+        "Wolfram could not import the SVG. Check the labels for control characters."]]];
+    (* The SVG is transparent, so the light lines of dark mode need a dark
+       background to be visible. *)
+    background = Replace[OptionValue[Background],
+      Automatic :> If[dark, GrayLevel[0.1], None]];
+    If[background === None, graphics, Show[graphics, Background -> background]]
+  ];
+
+(* Import and Export format "Pikchr" for .pikchr files. *)
+readSource[path_] :=
+  Module[{bytes = ReadByteArray[path]},
+    If[bytes === EndOfFile, "", ByteArrayToString[bytes, "UTF-8"]]
+  ];
+
+importSource[path_, ___] := {"Source" -> readSource[path]};
+importSVG[path_, opts___] :=
+  {"SVGString" -> PikchrSVG[readSource[path], FilterRules[{opts}, Options[PikchrSVG]]]};
+importGraphics[path_, opts___] :=
+  {"Graphics" -> Pikchr[readSource[path], FilterRules[{opts}, Options[Pikchr]]]};
+
+(* Only Pikchr source can be exported; graphics cannot be turned into Pikchr. *)
+exportSource[path_, source_String, ___] :=
+  Module[{stream = OpenWrite[path, BinaryFormat -> True]},
+    BinaryWrite[stream, StringToByteArray[source, "UTF-8"]];
+    Close[stream]
+  ];
+exportSource[_, data_, ___] := (Message[Export::type, Head[data], "Pikchr"]; $Failed);
+
+ImportExport`RegisterImport["Pikchr",
+  {"Source" :> importSource, "SVGString" :> importSVG, importGraphics},
+  "AvailableElements" -> {"Graphics", "Source", "SVGString"},
+  "DefaultElement" -> "Graphics",
+  "Options" -> {"DarkMode", "CSSClass"}
+];
+ImportExport`RegisterExport["Pikchr", exportSource];
+
+(* Recognize the .pikchr extension. RegisterFormat's "Extensions" option is not
+   picked up in Wolfram 16.0, so this uses an internal function. If that goes
+   away, the format has to be named explicitly. *)
+FileFormat;
+If[Names["FileFormatDump`UpdateFileNamePatterns"] =!= {},
+  FileFormatDump`UpdateFileNamePatterns["Pikchr", {"*.pikchr"}]
+];
+
+End[];
+EndPackage[];
