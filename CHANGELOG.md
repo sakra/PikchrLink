@@ -10,4 +10,5 @@ First release.
 - Library compiled on load from the bundled Pikchr source
 - Documentation pages and an example notebook
 
-Built and tested on `MacOSX-x86-64` with Wolfram 16.0 only.
+Built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`
+(Linux without the notebook front end).

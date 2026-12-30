@@ -2,7 +2,7 @@
 
 PikchrLink is a Wolfram Language interface to the [Pikchr](https://pikchr.org/) markup language for diagrams in technical documentation.
 
-This is an early prototype. It has only been built and tested on `MacOSX-x86-64` with Wolfram 16.0.
+This is an early prototype, built and tested with Wolfram 16.0 on `MacOSX-x86-64` and `Linux-x86-64`. On Linux it was tested without the notebook front end, so display in notebooks has not been checked there.
 
 ## Installation
 
