@@ -54,6 +54,12 @@ cells = {
   text["Generate objects programmatically:"],
   code["Pikchr[PikchrDiagram[\n  Riffle[Table[PikchrBox[ToString[i], \"Fit\" -> True], {i, 5}], PikchrArrow[]]]]"],
 
+  section["Wolfram process architecture"],
+  text["The front end shows notebooks and sends input to the controller kernel. For parallel computations the controller kernel starts compute kernels and distributes work to them. The processes communicate through WSTP, the Wolfram Symbolic Transfer Protocol."],
+  code["node[lines_, fill_, offset___] :=\n  PikchrBox[lines, \"Width\" -> 1.6, \"Height\" -> 0.6, \"Radius\" -> 0.1, \"Fill\" -> fill, offset];\nlink[from_, to_] := PikchrArrow[PikchrString[\"WSTP\", \"Above\", \"Aligned\"],\n  \"From\" -> PikchrAnchor[from, \"East\"], \"To\" -> PikchrAnchor[to, \"West\"], \"Arrowheads\" -> \"Both\"];"],
+  code["architecture = PikchrDiagram[{\n  PikchrLabel[\"F\", node[{\"Front end\", \"notebooks and UI\"}, LightBlue]],\n  PikchrArrow[PikchrString[\"WSTP\", \"Above\"], \"Right\" -> 0.9, \"Arrowheads\" -> \"Both\"],\n  PikchrLabel[\"M\", node[{\"Controller kernel\", \"evaluates input\"}, LightYellow]],\n  PikchrLabel[\"K1\", node[\"Compute kernel 1\", LightGreen, \"At\" -> PikchrOffset[\"M\", {2.8, 0.9}]]],\n  PikchrLabel[\"K2\", node[\"Compute kernel 2\", LightGreen, \"At\" -> PikchrOffset[\"M\", {2.8, 0}]]],\n  PikchrLabel[\"Kn\", node[\"Compute kernel n\", LightGreen, \"At\" -> PikchrOffset[\"M\", {2.8, -0.9}]]],\n  link[\"M\", \"K1\"], link[\"M\", \"K2\"], link[\"M\", \"Kn\"],\n  PikchrText[\"\\[VerticalEllipsis]\", \"At\" -> PikchrBetween[0.5, \"K2\", \"Kn\"]],\n  PikchrText[PikchrString[\"started with LaunchKernels\", \"Italic\"],\n    \"At\" -> PikchrOffset[\"Kn\", {0, -0.55}]]\n}];"],
+  code["Pikchr[architecture]"],
+
   section["Variables, macros and containers"],
   text["Pikchr evaluates variables and expressions. A macro reuses a definition, and a container groups objects:"],
   code["step = PikchrVariable[\"step\"];\nPikchr[PikchrDiagram[{\n  PikchrSet[\"step\", 0.6],\n  PikchrDefine[\"node\", {PikchrBox[PikchrArgument[1], \"Fill\" -> PikchrArgument[2], \"Fit\" -> True]}],\n  PikchrLabel[\"C\", PikchrContainer[{\n    PikchrMacro[\"node\", \"input\", LightBlue],\n    PikchrArrow[\"Right\" -> step],\n    PikchrMacro[\"node\", \"output\", LightYellow]}]],\n  PikchrArrow[\"From\" -> PikchrAnchor[\"C\", \"South\"], \"Down\" -> step],\n  PikchrCylinder[\"store\", \"Width\" -> 1.5 step]\n}]]"]
