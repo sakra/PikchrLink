@@ -5,6 +5,7 @@ PacletObject[<|
   "Description" -> "Wolfram Language interface to the Pikchr diagram language",
   "Extensions" -> {
     {"Kernel", "Root" -> "Kernel", "Context" -> "PikchrLink`"},
-    {"LibraryLink", "Root" -> "LibraryResources"}
+    {"LibraryLink", "Root" -> "LibraryResources"},
+    {"Documentation", "Language" -> "English", "MainPage" -> "Guides/PikchrLink"}
   }
 |>]

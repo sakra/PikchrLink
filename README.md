@@ -23,6 +23,28 @@ wolframscript -file Scripts/Build.wls
 
 The library goes to `LibraryResources/<SystemID>/`. Restart the kernel before rebuilding a library that is already loaded.
 
+## Documentation
+
+The paclet has a guide page and pages for `Pikchr`, `PikchrSVG` and the `"Pikchr"` format in `Documentation/`. They are generated, with real example output, by:
+
+```sh
+wolframscript -file Scripts/BuildDocs.wls
+```
+
+## Package
+
+To create an installable paclet archive:
+
+```sh
+wolframscript -file Scripts/Package.wls
+```
+
+This writes `build/PikchrLink-<version>.paclet`, replacing an existing archive of the same version. It also indexes the documentation for search, which only the installed paclet has. It contains the library for the current platform only; other platforms compile it on first load. Install it with `PacletInstall`:
+
+```wolfram
+PacletInstall["/path/to/PikchrLink/build/PikchrLink-0.1.0.paclet"]
+```
+
 ## Usage
 
 Load the paclet from your clone of the repository:

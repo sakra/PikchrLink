@@ -1,0 +1,27 @@
+Notebook[{Cell["PikchrLink", "GuideTitle"], Cell["PikchrLink renders diagrams \
+written in the Pikchr markup language. The library is compiled when the \
+paclet is loaded, which requires a C compiler if no library for the platform \
+is included.", "GuideAbstract"], 
+  Cell[TextData[{Cell[BoxData[ButtonBox["Pikchr", BaseStyle -> "Link", 
+        ButtonData -> "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"], 
+     " \[LongDash] render Pikchr source as graphics"}], "GuideText"], 
+  Cell[TextData[{Cell[BoxData[ButtonBox["PikchrSVG", BaseStyle -> "Link", 
+        ButtonData -> "paclet:PikchrLink/ref/PikchrSVG"]], "InlineFormula"], 
+     " \[LongDash] convert Pikchr source to SVG"}], "GuideText"], 
+  Cell[TextData[{Cell[BoxData[ButtonBox["\"Pikchr\"", BaseStyle -> "Link", 
+        ButtonData -> "paclet:PikchrLink/ref/format/Pikchr"]], 
+      "InlineFormula"], " \[LongDash] import and export .pikchr files"}], 
+   "GuideText"], Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
+     Cell["Categorization", "CategorizationSection"], 
+     Cell["Guide", "Categorization"], Cell["PikchrLink", "Categorization"], 
+     Cell["PikchrLink`", "Categorization"], 
+     Cell["PikchrLink/guide/PikchrLink", "Categorization"]}, Closed]]}, 
+ TaggingRules -> {"Paclet" -> "PikchrLink", 
+   "Metadata" -> {"context" -> "PikchrLink`", "keywords" -> 
+      {"PikchrLink", "PikchrLink", "Pikchr", "diagram"}, 
+     "title" -> "PikchrLink", "type" -> "Guide", 
+     "uri" -> "PikchrLink/guide/PikchrLink", "summary" -> 
+      "Render diagrams written in the Pikchr markup language.", 
+     "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, 
+     "language" -> "en"}}, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
+   "Reference.nb"]]

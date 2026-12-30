@@ -1,0 +1,54 @@
+Notebook[{Cell["PikchrSVG", "ObjectName"], 
+  Cell[TextData[{Cell["   ", "ModInfo"], 
+     Cell[BoxData[RowBox[{"PikchrSVG", "[", StyleBox["source", "TI"], "]"}]], 
+      "InlineFormula"], "\[LineSeparator]", 
+     "converts the Pikchr source string to an SVG string.", "\n", 
+     Cell["   ", "ModInfo"], 
+     Cell[BoxData[RowBox[{"PikchrSVG", "[", RowBox[{"File", "[", 
+           StyleBox["path", "TI"], "]"}], "]"}]], "InlineFormula"], 
+     "\[LineSeparator]", "converts a UTF-8 file containing Pikchr source."}], 
+   "Usage"], Cell[TextData[{"The options are ", Cell[BoxData["\"DarkMode\""], 
+      "InlineFormula"], " (default ", Cell[BoxData["False"], 
+      "InlineFormula"], ") and ", Cell[BoxData["\"CSSClass\""], 
+      "InlineFormula"], " (default ", Cell[BoxData["None"], "InlineFormula"], 
+     "), as for ", Cell[BoxData[ButtonBox["Pikchr", BaseStyle -> "Link", 
+        ButtonData -> "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"], 
+     "."}], "Notes"], 
+  Cell[TextData[{"The SVG has a transparent background."}], "Notes"], 
+  Cell[TextData[
+    {
+     "HTML entities in labels are converted to numeric character references."}\
+], "Notes"], 
+  Cell[TextData[
+    {"Spaces inside labels are written as non-breaking spaces."}], "Notes"], 
+  Cell[CellGroupData[{Cell["Examples", "PrimaryExamplesSection"], 
+     Cell[TextData[{"Get the beginning of the SVG for a diagram:"}], 
+      "ExampleText"], Cell[CellGroupData[
+       {Cell[BoxData["StringTake[PikchrSVG[\"box \\\"Hello\\\"\"], 60]"], 
+         "Input"], Cell[BoxData[
+          "\"<svg xmlns='http://www.w3.org/2000/svg' style='font-size:ini\""]\
+, "Output"]}, Open]], Cell[CellGroupData[{Cell["Options", "ExampleSection"], 
+        Cell[TextData[{"Add a CSS class:"}], "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData["StringContainsQ[PikchrSVG[\"box\", \
+\"CSSClass\" -> \"diagram\"], \"class=\\\"diagram\\\"\"]"], "Input"], 
+           Cell[BoxData["True"], "Output"]}, Open]]}, Open]]}, Open]], 
+  Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
+     Cell[TextData[{Cell[BoxData[ButtonBox["Pikchr", BaseStyle -> "Link", 
+           ButtonData -> "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"], 
+        " \[FilledVerySmallSquare] ", Cell[BoxData[ButtonBox["\"Pikchr\"", 
+           BaseStyle -> "Link", ButtonData -> 
+            "paclet:PikchrLink/ref/format/Pikchr"]], "InlineFormula"]}], 
+      "SeeAlso"]}, Open]], 
+  Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
+     Cell["Categorization", "CategorizationSection"], 
+     Cell["Symbol", "Categorization"], Cell["PikchrLink", "Categorization"], 
+     Cell["PikchrLink`", "Categorization"], Cell["PikchrLink/ref/PikchrSVG", 
+      "Categorization"]}, Closed]]}, TaggingRules -> 
+  {"Paclet" -> "PikchrLink", "Metadata" -> {"context" -> "PikchrLink`", 
+     "keywords" -> {"PikchrSVG", "PikchrLink", "Pikchr", "diagram"}, 
+     "title" -> "PikchrSVG", "type" -> "Symbol", 
+     "uri" -> "PikchrLink/ref/PikchrSVG", "summary" -> 
+      "PikchrSVG converts Pikchr diagram source to an SVG string.", 
+     "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, 
+     "language" -> "en"}}, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
+   "Reference.nb"]]
