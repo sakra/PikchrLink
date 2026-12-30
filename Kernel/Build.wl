@@ -80,14 +80,14 @@ PikchrLink`Private`buildLibrary[root_] :=
 
 (* CreateLibrary removes an existing library when compiling fails, so it builds in
    a new subdirectory, and the result replaces the old library only on success. *)
-PikchrLink`Private`buildLibrary[root_, file_] :=
+PikchrLink`Private`buildLibrary[root_, file_, options___] :=
   Module[{target = DirectoryName[file], temporary, library, result = $Failed},
     Needs["CCompilerDriver`"];
     temporary = FileNameJoin[{target, "build-" <> CreateUUID[]}];
     CreateDirectory[temporary, CreateIntermediateDirectories -> True];
     library = CCompilerDriver`CreateLibrary[
       PikchrLink`Private`sourceFiles[root], "PikchrLink",
-      "TargetDirectory" -> temporary,
+      "TargetDirectory" -> temporary, options,
       "Libraries" -> If[$OperatingSystem === "Windows", {}, {"m"}]
     ];
     If[StringQ[library],

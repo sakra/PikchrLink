@@ -1,12 +1,23 @@
 #!/usr/bin/env wolframscript
 (* Packages PikchrLink as build/PikchrLink-<version>.paclet, including the library
-   for the current platform. An existing archive of that version is replaced. *)
+   for the current platform, on a Mac for both processors. An existing archive of that version is replaced. *)
 root = ParentDirectory[DirectoryName[ExpandFileName[$InputFileName]]];
 Get[FileNameJoin[{root, "Kernel", "Build.wl"}]];
 
 If[PikchrLink`Private`libraryOutdatedQ[root] &&
    PikchrLink`Private`buildLibrary[root] === $Failed,
   Print["Build failed.", PikchrLink`Private`buildHint[]]; Exit[1]
+];
+
+(* On a Mac, also build for the other processor, so that one archive serves both.
+   It is always rebuilt, because loading the paclet here never updates it. *)
+If[$OperatingSystem === "MacOSX",
+  other = If[$SystemID === "MacOSX-ARM64", "MacOSX-x86-64", "MacOSX-ARM64"];
+  If[PikchrLink`Private`buildLibrary[root,
+       FileNameJoin[{root, "LibraryResources", other, PikchrLink`Private`libraryName}],
+       "TargetSystemID" -> other] === $Failed,
+    Print["Build for ", other, " failed."]; Exit[1]
+  ]
 ];
 
 (* Stage only the paclet's own files, to keep .git and the tests out. *)
