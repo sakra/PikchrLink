@@ -1,0 +1,119 @@
+Notebook[{Cell["ToPikchrString", "ObjectName"], 
+  Cell[TextData[{Cell["   ", "ModInfo"], 
+     Cell[BoxData[RowBox[{"ToPikchrString", "[", StyleBox["diagram", "TI"], 
+         "]"}]], "InlineFormula"], "\[LineSeparator]", 
+     "converts a symbolic diagram to Pikchr source."}], "Usage"], 
+  Cell[TextData[{"Load with ", 
+     Cell[BoxData["Needs[\"PikchrLink`SymbolicPikchr`\"]"], "InlineFormula"], 
+     "."}], "Notes"], Cell[TextData[{"An invalid expression gives a ", 
+     Cell[BoxData["Failure"], "InlineFormula"], " with tag ", 
+     Cell[BoxData["\"PikchrSymbolicError\""], "InlineFormula"], "."}], 
+   "Notes"], Cell[CellGroupData[{Cell["Examples", "PrimaryExamplesSection"], 
+     Cell[TextData[{"Convert a diagram:"}], "ExampleText"], 
+     Cell[CellGroupData[{Cell[BoxData["ToPikchrString[PikchrDiagram[{PikchrBo\
+x[\"Hello\", \"Fill\" -> LightBlue], PikchrArrow[]}]]"], "Input"], 
+        Cell[BoxData["\"box \\\"Hello\\\" fill 0xdef0ff\\narrow\\n\""], 
+         "Output"]}, Open]], Cell[CellGroupData[
+       {Cell["Possible Issues", "ExampleSection"], 
+        Cell[TextData[{"Unknown attributes are reported:"}], "ExampleText"], 
+        Cell[CellGroupData[{Cell[BoxData[
+             "ToPikchrString[PikchrDiagram[{PikchrBox[\"Colour\" -> \
+\"red\"]}]]"], "Input"], Cell[BoxData[InterpretationBox[RowBox[{
+                TagBox["Failure", "SummaryHead"], "[", DynamicModuleBox[
+                 {Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+                 TemplateBox[{PaneSelectorBox[{False -> GridBox[
+                       {{FrameBox[StyleBox["\"\[WarningSign]\"", Directive[
+                          "Message", 35], StripOnInput -> False], 
+                          ContentPadding -> False, FrameStyle -> None, 
+                          FrameMargins -> {{0, 0}, {0, 0}}, StripOnInput -> 
+                          False], GridBox[{{RowBox[{TagBox[TemplateBox[
+                          {"\"Message\"", "\": \""}, "RowDefault"], 
+                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                          TagBox[TagBox["\"Not a valid symbolic Pikchr \
+expression: \
+\\!\\(\\*TagBox[\\\"\\\\\\\"\\\\\\\\\\\\\\\"Colour\\\\\\\\\\\\\\\" -> \
+\\\\\\\\\\\\\\\"red\\\\\\\\\\\\\\\"\\\\\\\"\\\", Function[Short[Slot[1], \
+3]]]\\)\"", HoldForm], "SummaryItem"]}]}, {RowBox[{TagBox[TemplateBox[
+                          {"\"Tag\"", "\": \""}, "RowDefault"], 
+                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                          TagBox[TagBox["\"PikchrSymbolicError\"", HoldForm], 
+                          "SummaryItem"]}]}, {RowBox[{TagBox[TemplateBox[
+                          {"\"Expression\"", "\": \""}, "RowDefault"], 
+                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                          TagBox[TagBox[RowBox[{"\"Colour\"", "\[Rule]", 
+                          "\"red\""}], HoldForm], "SummaryItem"]}]}}, 
+                          GridBoxAlignment -> {"Columns" -> {{Left}}, 
+                          "Rows" -> {{Automatic}}}, AutoDelete -> False, 
+                          GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+                          "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
+                          {"Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+                          BaseStyle -> {ShowStringCharacters -> False, 
+                          NumberMarks -> False, PrintPrecision -> 3, 
+                          ShowSyntaxStyles -> False}]}}, GridBoxAlignment -> 
+                        {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+                       AutoDelete -> False, GridBoxItemSize -> {"Columns" -> 
+                          {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                       BaselinePosition -> {1, 1}], True -> GridBox[
+                       {{FrameBox[StyleBox["\"\[WarningSign]\"", Directive[
+                          "Message", 35], StripOnInput -> False], 
+                          ContentPadding -> False, FrameStyle -> None, 
+                          FrameMargins -> {{0, 0}, {0, 0}}, StripOnInput -> 
+                          False], GridBox[{{RowBox[{TagBox[TemplateBox[
+                          {"\"Message\"", "\": \""}, "RowDefault"], 
+                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                          TagBox[TagBox["\"Not a valid symbolic Pikchr \
+expression: \
+\\!\\(\\*TagBox[\\\"\\\\\\\"\\\\\\\\\\\\\\\"Colour\\\\\\\\\\\\\\\" -> \
+\\\\\\\\\\\\\\\"red\\\\\\\\\\\\\\\"\\\\\\\"\\\", Function[Short[Slot[1], \
+3]]]\\)\"", HoldForm], "SummaryItem"]}]}, {RowBox[{TagBox[TemplateBox[
+                          {"\"Tag\"", "\": \""}, "RowDefault"], 
+                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                          TagBox[TagBox["\"PikchrSymbolicError\"", HoldForm], 
+                          "SummaryItem"]}]}, {RowBox[{TagBox[TemplateBox[
+                          {"\"Expression\"", "\": \""}, "RowDefault"], 
+                          "SummaryItemAnnotation"], "\[InvisibleSpace]", 
+                          TagBox[TagBox[RowBox[{"\"Colour\"", "\[Rule]", 
+                          "\"red\""}], HoldForm], "SummaryItem"]}]}}, 
+                          GridBoxAlignment -> {"Columns" -> {{Left}}, 
+                          "Rows" -> {{Automatic}}}, AutoDelete -> False, 
+                          GridBoxItemSize -> {"Columns" -> {{Automatic}}, 
+                          "Rows" -> {{Automatic}}}, GridBoxSpacings -> 
+                          {"Columns" -> {{2}}, "Rows" -> {{Automatic}}}, 
+                          BaseStyle -> {ShowStringCharacters -> False, 
+                          NumberMarks -> False, PrintPrecision -> 3, 
+                          ShowSyntaxStyles -> False}]}}, GridBoxAlignment -> 
+                        {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+                       AutoDelete -> False, GridBoxItemSize -> {"Columns" -> 
+                          {{Automatic}}, "Rows" -> {{Automatic}}}, 
+                       BaselinePosition -> {1, 1}]}, Dynamic[Typeset`open$$], 
+                    ImageSize -> Automatic]}, "SummaryPanel"], 
+                 DynamicModuleValues :> {}], "]"}], Failure[
+               "PikchrSymbolicError", <|"MessageTemplate" -> 
+                 "Not a valid symbolic Pikchr expression: `1`", 
+                "MessageParameters" -> {"\"Colour\" -> \"red\""}, 
+                "Expression" -> "Colour" -> "red"|>], Selectable -> False, 
+              Editable -> False, SelectWithContents -> True]], "Output"]}, 
+          Open]]}, Open]]}, Open]], 
+  Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
+     Cell[TextData[{Cell[BoxData[ButtonBox["PikchrDiagram", 
+           BaseStyle -> "Link", ButtonData -> 
+            "paclet:PikchrLink/ref/PikchrDiagram"]], "InlineFormula"], 
+        " \[FilledVerySmallSquare] ", Cell[BoxData[ButtonBox["Pikchr", 
+           BaseStyle -> "Link", ButtonData -> 
+            "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"]}], 
+      "SeeAlso"]}, Open]], 
+  Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
+     Cell["Categorization", "CategorizationSection"], 
+     Cell["Symbol", "Categorization"], Cell["PikchrLink", "Categorization"], 
+     Cell["PikchrLink`SymbolicPikchr`", "Categorization"], 
+     Cell["PikchrLink/ref/ToPikchrString", "Categorization"]}, Closed]]}, 
+ TaggingRules -> {"Paclet" -> "PikchrLink", 
+   "Metadata" -> {"context" -> "PikchrLink`SymbolicPikchr`", 
+     "keywords" -> {"ToPikchrString", "PikchrLink", "Pikchr", "diagram"}, 
+     "title" -> "ToPikchrString", "type" -> "Symbol", 
+     "uri" -> "PikchrLink/ref/ToPikchrString", 
+     "summary" -> 
+      "ToPikchrString converts a symbolic Pikchr expression to Pikchr \
+source.", "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, 
+     "language" -> "en"}}, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
+   "Reference.nb"]]

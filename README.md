@@ -119,12 +119,34 @@ HTML entities in labels, such as `&rarr;`, are converted to numeric character re
 
 Pikchr writes spaces inside labels as non-breaking spaces. Keep this in mind when searching the SVG for label text.
 
+## Symbolic diagrams
+
+``PikchrLink`SymbolicPikchr` `` builds diagrams from Wolfram expressions, similar to ``SymbolicC` ``. It covers a core subset of Pikchr.
+
+```wolfram
+Needs["PikchrLink`SymbolicPikchr`"];
+
+diagram = PikchrDiagram[{
+  PikchrLabel["A", PikchrBox["Start", "Fit" -> True]],
+  PikchrArrow[],
+  PikchrLabel["B", PikchrCircle["End"]],
+  PikchrArrow["From" -> PikchrAnchor["A", "South"], "Down" -> 0.3, "Then" -> True,
+    "Right" -> PikchrEvenWith["B"], "Then" -> True, "To" -> PikchrAnchor["B", "South"]]
+}];
+
+ToPikchrString[diagram]   (* Pikchr source *)
+Pikchr[diagram]           (* Graphics *)
+```
+
+`PikchrSVG` and `Export` to a `.pikchr` file also accept a `PikchrDiagram`. Label text is quoted and escaped. `PikchrRaw["..."]` inserts Pikchr verbatim for anything not covered, so do not build it from untrusted text. Variables, expressions, macros and `[...]` containers are not covered, and Pikchr source cannot be read back into expressions. The `PikchrDiagram` reference page lists all objects, attributes and positions.
+
 ## Tests
 
 Run in the Wolfram Language from the repository root:
 
 ```wolfram
 TestReport["Tests/PikchrLink.wlt"]
+TestReport["Tests/SymbolicPikchr.wlt"]
 ```
 
 For the Pikchr language itself, see the [Pikchr documentation](https://pikchr.org/home/doc/trunk/doc/userman.md).

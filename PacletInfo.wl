@@ -4,7 +4,7 @@ PacletObject[<|
   "WolframVersion" -> "13.0+",
   "Description" -> "Wolfram Language interface to the Pikchr diagram language",
   "Extensions" -> {
-    {"Kernel", "Root" -> "Kernel", "Context" -> "PikchrLink`"},
+    {"Kernel", "Root" -> "Kernel", "Context" -> {"PikchrLink`", {"PikchrLink`SymbolicPikchr`", "SymbolicPikchr.wl"}}},
     {"LibraryLink", "Root" -> "LibraryResources"},
     {"Documentation", "Language" -> "English", "MainPage" -> "Guides/PikchrLink"}
   }

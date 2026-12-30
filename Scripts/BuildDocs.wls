@@ -5,6 +5,7 @@
 root = ParentDirectory[DirectoryName[ExpandFileName[$InputFileName]]];
 PacletDirectoryLoad[root];
 Needs["PikchrLink`"];
+Needs["PikchrLink`SymbolicPikchr`"];
 
 (* ---- cell helpers ---- *)
 link[name_, uri_] := Cell[BoxData[ButtonBox[name, BaseStyle -> "Link",
@@ -13,6 +14,7 @@ pikchr = link["Pikchr", "ref/Pikchr"];
 pikchrSVG = link["PikchrSVG", "ref/PikchrSVG"];
 format = link["\"Pikchr\"", "ref/format/Pikchr"];
 code[s_String] := Cell[BoxData[s], "InlineFormula"];
+codes[items_] := Riffle[code /@ items, ", "];
 arg[s_String] := StyleBox[s, "TI"];
 
 usage[forms_] := Cell[TextData[Flatten[Riffle[
@@ -37,13 +39,15 @@ examples[cells__] := group[{Cell["Examples", "PrimaryExamplesSection"], cells}];
 seeAlso[links__] := group[{Cell["See Also", "SeeAlsoSection"],
   Cell[TextData[Riffle[{links}, " \[FilledVerySmallSquare] "]], "SeeAlso"]}];
 
-metadata[type_, uri_] := group[{Cell["Metadata", "MetadataSection"],
+metadata[type_, uri_, context_ : "PikchrLink`"] := group[{Cell["Metadata", "MetadataSection"],
   Cell["Categorization", "CategorizationSection"],
   Cell[type, "Categorization"], Cell["PikchrLink", "Categorization"],
-  Cell["PikchrLink`", "Categorization"], Cell["PikchrLink/" <> uri, "Categorization"]}, Closed];
+  Cell[context, "Categorization"], Cell["PikchrLink/" <> uri, "Categorization"]}, Closed];
 
 (* Page summaries for the search index. *)
 summaries = <|
+  "PikchrLink/ref/ToPikchrString" -> "ToPikchrString converts a symbolic Pikchr expression to Pikchr source.",
+  "PikchrLink/ref/PikchrDiagram" -> "PikchrDiagram is the symbolic representation of a Pikchr diagram.",
   "PikchrLink/ref/Pikchr" -> "Pikchr renders Pikchr diagram source as graphics.",
   "PikchrLink/ref/PikchrSVG" -> "PikchrSVG converts Pikchr diagram source to an SVG string.",
   "PikchrLink/ref/format/Pikchr" -> "Import and export of .pikchr diagram files.",
@@ -56,7 +60,7 @@ searchMetadata[cells_] :=
     categories = Cases[cells, Cell[c_String, "Categorization"] :> c, Infinity];
     type = First[categories];
     uri = Last[categories];
-    {"context" -> "PikchrLink`", "keywords" -> {title, "PikchrLink", "Pikchr", "diagram"},
+    {"context" -> categories[[3]], "keywords" -> {title, "PikchrLink", "Pikchr", "diagram"},
      "title" -> title, "type" -> type, "uri" -> uri, "summary" -> summaries[uri],
      "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, "language" -> "en"}
   ];
@@ -142,6 +146,53 @@ write[{"ReferencePages", "Formats", "Pikchr.nb"}, "Reference.nb", {
 }];
 DeleteFile["diagram.pikchr"];
 
+(* ---- symbolic representation ---- *)
+toString = link["ToPikchrString", "ref/ToPikchrString"];
+diagramLink = link["PikchrDiagram", "ref/PikchrDiagram"];
+symbolicContext = "PikchrLink`SymbolicPikchr`";
+load = note["Load with ", code["Needs[\"PikchrLink`SymbolicPikchr`\"]"], "."];
+flowchart = "diagram = PikchrDiagram[{PikchrLabel[\"A\", PikchrBox[\"Start\", \"Fit\" -> True]], PikchrArrow[], PikchrLabel[\"B\", PikchrCircle[\"End\"]], PikchrArrow[\"From\" -> PikchrAnchor[\"A\", \"South\"], \"Down\" -> 0.3, \"Then\" -> True, \"Right\" -> PikchrEvenWith[\"B\"], \"Then\" -> True, \"To\" -> PikchrAnchor[\"B\", \"South\"]]}];";
+
+write[{"ReferencePages", "Symbols", "PikchrDiagram.nb"}, "Reference.nb", {
+  Cell["PikchrDiagram", "ObjectName"],
+  usage[{{{"PikchrDiagram", "[", RowBox[{"{", arg["statements"], "}"}], "]"}, "represents a Pikchr diagram symbolically."}}],
+  load,
+  note["It can be given to ", pikchr, ", ", pikchrSVG, ", ", code["Export"], " to a .pikchr file and ", toString, "."],
+  note["Objects: ", code["PikchrBox"], ", ", code["PikchrCircle"], ", ", code["PikchrEllipse"], ", ", code["PikchrOval"], ", ", code["PikchrCylinder"], ", ", code["PikchrFile"], ", ", code["PikchrDiamond"], ", ", code["PikchrDot"], ", ", code["PikchrLine"], ", ", code["PikchrArrow"], ", ", code["PikchrSpline"], ", ", code["PikchrArc"], ", ", code["PikchrMove"], " and ", code["PikchrText"], ". The first argument is the optional label: a string, ", code["PikchrString[text, style, ...]"], " or a list of these."],
+  note["Text styles: ", Sequence @@ codes[{"\"Above\"", "\"Below\"", "\"Left\"", "\"Right\"", "\"Center\"", "\"Bold\"", "\"Italic\"", "\"Monospace\"", "\"Big\"", "\"Small\"", "\"Aligned\""}], "."],
+  note["Sizes: ", Sequence @@ codes[{"\"Width\"", "\"Height\"", "\"Radius\"", "\"Diameter\"", "\"Thickness\""}], ", as a number in inches or ", code["PikchrPercent[p]"], "."],
+  note["Appearance: ", Sequence @@ codes[{"\"Fill\"", "\"Color\""}], " (a color or color name), ", Sequence @@ codes[{"\"Dashed\"", "\"Dotted\""}], " (True or a width), ", Sequence @@ codes[{"\"Fit\"", "\"Solid\"", "\"Thick\"", "\"Thin\"", "\"Invisible\""}], " and ", code["\"Arrowheads\""], " (\"Start\", \"End\" or \"Both\")."],
+  note["Placement and paths: ", Sequence @@ codes[{"\"At\"", "\"From\"", "\"To\""}], ", ", code["\"With\" -> {edge, position}"], ", ", Sequence @@ codes[{"\"Up\"", "\"Down\"", "\"Left\"", "\"Right\""}], " (a length, Automatic or ", code["PikchrEvenWith[position]"], "), ", code["\"Heading\" -> {length, angle}"], ", ", Sequence @@ codes[{"\"Then\"", "\"Chop\"", "\"Close\"", "\"Clockwise\"", "\"CounterClockwise\"", "\"Same\"", "\"Behind\""}], ". Attributes are applied in the order given; direction attributes not separated by ", code["\"Then\""], " form one diagonal segment."],
+  note["Positions: ", code["{x, y}"], ", a label, ", code["PikchrAnchor"], ", ", code["PikchrLast"], ", ", code["PikchrNth"], ", ", code["PikchrOffset"], ", ", code["PikchrBetween"], ", ", code["PikchrRelative"], " and ", code["{p, q}"], " (x of p, y of q)."],
+  note["Statements also include ", code["PikchrLabel[name, object]"], " (names start with an upper case letter) and ", code["PikchrDirection"], ". ", code["PikchrRaw[source]"], " inserts Pikchr verbatim, so do not build it from untrusted text."],
+  examples[
+    text["Build and render a diagram:"],
+    (ToExpression[flowchart]; Cell[BoxData[flowchart], "Input"]),
+    example["Pikchr[diagram]"],
+    section["Applications",
+      text["Generate objects programmatically:"],
+      example["Pikchr[PikchrDiagram[Riffle[Table[PikchrBox[ToString[i], \"Fit\" -> True], {i, 4}], PikchrArrow[]]]]"]]
+  ],
+  seeAlso[toString, pikchr],
+  metadata["Symbol", "ref/PikchrDiagram", symbolicContext]
+}];
+
+write[{"ReferencePages", "Symbols", "ToPikchrString.nb"}, "Reference.nb", {
+  Cell["ToPikchrString", "ObjectName"],
+  usage[{{{"ToPikchrString", "[", arg["diagram"], "]"}, "converts a symbolic diagram to Pikchr source."}}],
+  load,
+  note["An invalid expression gives a ", code["Failure"], " with tag ", code["\"PikchrSymbolicError\""], "."],
+  examples[
+    text["Convert a diagram:"],
+    example["ToPikchrString[PikchrDiagram[{PikchrBox[\"Hello\", \"Fill\" -> LightBlue], PikchrArrow[]}]]"],
+    section["Possible Issues",
+      text["Unknown attributes are reported:"],
+      example["ToPikchrString[PikchrDiagram[{PikchrBox[\"Colour\" -> \"red\"]}]]"]]
+  ],
+  seeAlso[diagramLink, pikchr],
+  metadata["Symbol", "ref/ToPikchrString", symbolicContext]
+}];
+
 (* ---- guide ---- *)
 write[{"Guides", "PikchrLink.nb"}, "Reference.nb", {
   Cell["PikchrLink", "GuideTitle"],
@@ -149,5 +200,7 @@ write[{"Guides", "PikchrLink.nb"}, "Reference.nb", {
   Cell[TextData[{pikchr, " \[LongDash] render Pikchr source as graphics"}], "GuideText"],
   Cell[TextData[{pikchrSVG, " \[LongDash] convert Pikchr source to SVG"}], "GuideText"],
   Cell[TextData[{format, " \[LongDash] import and export .pikchr files"}], "GuideText"],
+  Cell[TextData[{link["PikchrDiagram", "ref/PikchrDiagram"], " \[LongDash] symbolic representation of a diagram"}], "GuideText"],
+  Cell[TextData[{link["ToPikchrString", "ref/ToPikchrString"], " \[LongDash] convert a symbolic diagram to Pikchr source"}], "GuideText"],
   metadata["Guide", "guide/PikchrLink"]
 }];
