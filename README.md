@@ -138,7 +138,20 @@ ToPikchrString[diagram]   (* Pikchr source *)
 Pikchr[diagram]           (* Graphics *)
 ```
 
-`PikchrSVG` and `Export` to a `.pikchr` file also accept a `PikchrDiagram`. Label text is quoted and escaped. `PikchrRaw["..."]` inserts Pikchr verbatim for anything not covered, so do not build it from untrusted text. Variables, expressions, macros and `[...]` containers are not covered, and Pikchr source cannot be read back into expressions. The `PikchrDiagram` reference page lists all objects, attributes and positions.
+`PikchrSVG` and `Export` to a `.pikchr` file also accept a `PikchrDiagram`. Label text is quoted and escaped. `PikchrRaw["..."]` inserts Pikchr verbatim for anything not covered, so do not build it from untrusted text. It also has containers, variables, arithmetic expressions and macros:
+
+```wolfram
+step = PikchrVariable["step"];
+
+PikchrDiagram[{
+  PikchrSet["step", 0.6],
+  PikchrDefine["node", {PikchrBox[PikchrArgument[1], "Fit" -> True]}],
+  PikchrLabel["C", PikchrContainer[{PikchrMacro["node", "input"]}]],
+  PikchrArrow["From" -> PikchrAnchor["C", "South"], "Down" -> 2 step]
+}]
+```
+
+Pikchr source cannot be read back into expressions. The `PikchrDiagram` reference page lists all objects, attributes, positions and limits.
 
 ## Tests
 

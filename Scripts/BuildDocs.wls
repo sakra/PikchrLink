@@ -165,10 +165,17 @@ write[{"ReferencePages", "Symbols", "PikchrDiagram.nb"}, "Reference.nb", {
   note["Placement and paths: ", Sequence @@ codes[{"\"At\"", "\"From\"", "\"To\""}], ", ", code["\"With\" -> {edge, position}"], ", ", Sequence @@ codes[{"\"Up\"", "\"Down\"", "\"Left\"", "\"Right\""}], " (a length, Automatic or ", code["PikchrEvenWith[position]"], "), ", code["\"Heading\" -> {length, angle}"], ", ", Sequence @@ codes[{"\"Then\"", "\"Chop\"", "\"Close\"", "\"Clockwise\"", "\"CounterClockwise\"", "\"Same\"", "\"Behind\""}], ". Attributes are applied in the order given; direction attributes not separated by ", code["\"Then\""], " form one diagonal segment."],
   note["Positions: ", code["{x, y}"], ", a label, ", code["PikchrAnchor"], ", ", code["PikchrLast"], ", ", code["PikchrNth"], ", ", code["PikchrOffset"], ", ", code["PikchrBetween"], ", ", code["PikchrRelative"], " and ", code["{p, q}"], " (x of p, y of q)."],
   note["Statements also include ", code["PikchrLabel[name, object]"], " (names start with an upper case letter) and ", code["PikchrDirection"], ". ", code["PikchrRaw[source]"], " inserts Pikchr verbatim, so do not build it from untrusted text."],
+  note["Containers: ", code["PikchrContainer[{statements}, attributes]"], " groups statements into one object, which draws no outline or fill of its own. Refer to labeled parts with ", code["PikchrMember[container, name]"], " and to containers with ", code["PikchrLast[\"Container\"]"], "."],
+  note["Variables: ", code["PikchrSet[name, value]"], " assigns one and ", code["PikchrVariable[name]"], " uses it. Variable names start with a lower case letter and must not be Pikchr keywords such as ", code["\"w\""], "."],
+  note["Numbers may be expressions using ", code["+ - * /"], ", integer powers, ", code["Sqrt, Abs, Min, Max, Sin, Cos, IntegerPart"], ", ", code["PikchrDistance"], ", ", code["PikchrX"], ", ", code["PikchrY"], " and ", code["PikchrProperty"], ". Pikchr evaluates them."],
+  note["Macros: ", code["PikchrDefine[name, {statements}]"], " defines one, ", code["PikchrMacro[name, args]"], " uses it and ", code["PikchrArgument[n]"], " stands for an argument. A string argument is text; pass colors as colors. Because Pikchr pastes arguments as text, coordinates, compound expressions and anything containing parentheses cannot be passed."],
   examples[
     text["Build and render a diagram:"],
     (ToExpression[flowchart]; Cell[BoxData[flowchart], "Input"]),
     example["Pikchr[diagram]"],
+    section["Scope",
+      text["Use a variable, a macro and a container:"],
+      example["Pikchr[PikchrDiagram[{PikchrSet[\"step\", 0.6], PikchrDefine[\"node\", {PikchrBox[PikchrArgument[1], \"Fill\" -> PikchrArgument[2], \"Fit\" -> True]}], PikchrLabel[\"C\", PikchrContainer[{PikchrMacro[\"node\", \"input\", LightBlue], PikchrArrow[\"Right\" -> PikchrVariable[\"step\"]], PikchrMacro[\"node\", \"output\", LightYellow]}]], PikchrArrow[\"From\" -> PikchrAnchor[\"C\", \"South\"], \"Down\" -> PikchrVariable[\"step\"]], PikchrCylinder[\"store\", \"Width\" -> 1.5 PikchrVariable[\"step\"]]}]]"]],
     section["Applications",
       text["Generate objects programmatically:"],
       example["Pikchr[PikchrDiagram[Riffle[Table[PikchrBox[ToString[i], \"Fit\" -> True], {i, 4}], PikchrArrow[]]]]"]]

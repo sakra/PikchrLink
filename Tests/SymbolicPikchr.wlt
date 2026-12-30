@@ -86,3 +86,96 @@ VerificationTest[
   "box \"x\"\n", TestID -> "export"]
 
 DeleteDirectory[tmp, DeleteContents -> True];
+
+(* Containers *)
+VerificationTest[
+  one[PikchrLabel["C", PikchrContainer[{PikchrBox["a"]}, "Fill" -> Red]]],
+  "C: [\nbox \"a\"\n] fill 0xff0000\n", TestID -> "container"]
+
+VerificationTest[
+  one[PikchrArrow["From" -> PikchrMember["C", "A"], "To" -> PikchrLast["Container"]]],
+  "arrow from C.A to last []\n", TestID -> "container-references"]
+
+VerificationTest[
+  renders[PikchrDiagram[{
+    PikchrLabel["C", PikchrContainer[{PikchrLabel["A", PikchrBox["a"]], PikchrArrow[],
+      PikchrContainer[{PikchrCircle["b"]}]}]],
+    PikchrArrow["From" -> PikchrAnchor[PikchrMember["C", "A"], "South"], "Down" -> 1],
+    PikchrBox["At" -> PikchrOffset[PikchrLast["Container"], {0, -2}]],
+    PikchrContainer[{PikchrDot[]}, "label", "At" -> {4, 0}]}]],
+  True, TestID -> "container-renders"]
+
+(* Variables and expressions *)
+w = PikchrVariable["wd"];
+
+VerificationTest[one[PikchrSet["wd", 1.5]], "wd = 1.5\n", TestID -> "set"]
+
+VerificationTest[one[PikchrSet["fill", "lightgray"]], "fill = Lightgray\n", TestID -> "set-color"]
+
+VerificationTest[one[PikchrBox["Width" -> 2 w]], "box width 2*wd\n", TestID -> "product"]
+
+VerificationTest[one[PikchrBox["Width" -> (w + 1)/2]], "box width 0.5*(1 + wd)\n", TestID -> "nested"]
+
+VerificationTest[one[PikchrBox["Width" -> 1/w]], "box width 1/wd\n", TestID -> "reciprocal"]
+
+VerificationTest[StringContainsQ[one[PikchrBox["Width" -> Sqrt[w] + Max[w, 1, 2]]], {"sqrt(wd)", "max("}],
+  True, TestID -> "functions"]
+
+(* Pikchr computes the same value as Wolfram does. *)
+boxWidth[value_] :=
+  ToExpression[First[StringCases[
+    PikchrSVG[PikchrDiagram[{PikchrSet["wd", 1.5], PikchrBox["Width" -> value]}]],
+    "viewBox=\"0 0 " ~~ x : NumberString :> x]]];
+
+VerificationTest[
+  Table[
+    Abs[boxWidth[f[w]] - boxWidth[f[1.5]]] < 0.02,
+    {f, {2 # &, (# + 1)/2 &, 3/# &, # - 1 &, Sqrt[#] &, #^2 &, 1/Sqrt[#] &,
+      Max[#, 1, 2] &, Min[#, 1] &, Abs[# - 4] &, 2 - #/(# + 1) &, Sin[#] + Cos[#] &}}],
+  ConstantArray[True, 12], TestID -> "expressions-evaluate"]
+
+VerificationTest[
+  renders[PikchrDiagram[{PikchrLabel["A", PikchrBox[]],
+    PikchrLabel["B", PikchrBox["At" -> {PikchrX["A"] + 2, PikchrY["A"] - 1}]],
+    PikchrCircle["Radius" -> PikchrDistance["A", "B"]/10, "At" -> {0, -2}],
+    PikchrBox["Width" -> PikchrProperty["A", "Width"]/2, "Height" -> PikchrProperty[PikchrLast[], "Radius"]]}]],
+  True, TestID -> "object-expressions-render"]
+
+VerificationTest[one[PikchrSet["box", 1]]["Tag"], "PikchrSymbolicError", TestID -> "reserved-variable"]
+
+VerificationTest[one[PikchrBox["Width" -> Log[w]]]["Tag"], "PikchrSymbolicError", TestID -> "unknown-function"]
+
+(* Macros *)
+macros = {
+  PikchrDefine["node", {PikchrBox[PikchrArgument[1], "Fill" -> PikchrArgument[2], "Width" -> PikchrArgument[3]]}],
+  PikchrDefine["mark", {PikchrDot["At" -> {PikchrArgument[1], PikchrArgument[2]}]}],
+  PikchrMacro["node", "a, \"b\"", RGBColor[1, 0, 0], 2],
+  PikchrMacro["mark", 1, -1]};
+
+VerificationTest[
+  ToPikchrString[PikchrDiagram[macros]],
+  "define node {box $1 fill $2 width $3}\ndefine mark {dot at $1, $2}\nnode(\"a, \\\"b\\\"\", 0xff0000, 2)\nmark(1, -1)\n",
+  TestID -> "macro"]
+
+VerificationTest[renders[PikchrDiagram[macros]], True, TestID -> "macro-renders"]
+
+VerificationTest[one[PikchrMacro["m", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]["Tag"],
+  "PikchrSymbolicError", TestID -> "too-many-arguments"]
+
+VerificationTest[one[PikchrMacro["m", {1, 1}]]["Tag"], "PikchrSymbolicError", TestID -> "coordinate-argument"]
+
+VerificationTest[one[PikchrMacro["m", PikchrVariable["wd"] + 1]]["Tag"],
+  "PikchrSymbolicError", TestID -> "compound-argument"]
+
+VerificationTest[one[PikchrMacro["m", PikchrDistance["A", "B"]]]["Tag"],
+  "PikchrSymbolicError", TestID -> "parenthesis-argument"]
+
+VerificationTest[one[PikchrMacro["m", "f(x), y", PikchrAnchor["A", "North"], PikchrVariable["wd"]]],
+  "m(\"f(x), y\", A.n, wd)\n", TestID -> "accepted-arguments"]
+
+VerificationTest[
+  renders[PikchrDiagram[{
+    PikchrDefine["node", {PikchrBox[PikchrArgument[1], "Fill" -> PikchrArgument[2]]}],
+    PikchrLabel["A", PikchrMacro["node", "in", LightBlue]],
+    PikchrArrow["From" -> PikchrAnchor["A", "South"], "Down" -> 1]}]],
+  True, TestID -> "labeled-macro-renders"]
