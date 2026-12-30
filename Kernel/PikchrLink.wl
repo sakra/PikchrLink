@@ -2,6 +2,8 @@ BeginPackage["PikchrLink`"];
 
 Pikchr::usage = "Pikchr[source] renders Pikchr source (a string or File[...]) as graphics.";
 Pikchr::build = "The PikchrLink library could not be compiled or loaded. Check that a C compiler is installed; see CCompilers[] in the CCompilerDriver package.`1`";
+Pikchr::utf8 = "File `1` is not valid UTF-8. Its bytes are read as single-byte characters.";
+Pikchr::stale = "The C sources are newer than the library, which could not be rebuilt. The old library `1` is used.";
 PikchrSVG::usage = "PikchrSVG[source] converts Pikchr source (a string or File[...]) to an SVG string.";
 
 Begin["`Private`"];
@@ -12,7 +14,10 @@ Needs["PikchrLink`Formats`"];
 
 (* Compile for this platform on loading, if needed. *)
 If[libraryOutdatedQ[$root],
-  If[buildLibrary[$root] === $Failed, Message[Pikchr::build, buildHint[]]]
+  If[buildLibrary[$root] === $Failed,
+    Message[Pikchr::build, buildHint[]];
+    If[FileExistsQ[libraryFile[$root]], Message[Pikchr::stale, libraryFile[$root]]]
+  ]
 ];
 
 Options[PikchrSVG] = {"DarkMode" -> False, "CSSClass" -> None};
@@ -71,13 +76,25 @@ xmlEntity[entity_] :=
 fixEntities[svg_] := StringReplace[svg,
   entity : RegularExpression["&[A-Za-z][A-Za-z0-9]*;"] :> xmlEntity[entity]];
 
+(* Decodes a file's bytes. ByteArrayToString falls back to single-byte characters
+   for invalid UTF-8, which is reported with the file's name instead. *)
+decode[bytes_, path_] :=
+  Module[{text},
+    If[bytes === EndOfFile, Return[""]];
+    text = Quiet[ByteArrayToString[bytes, "UTF-8"], $CharacterEncoding::utf8];
+    If[StringToByteArray[text, "UTF-8"] =!= bytes, Message[Pikchr::utf8, path]];
+    (* Some Windows editors start UTF-8 files with a byte order mark, which
+       Pikchr does not accept. *)
+    StringDelete[text, StartOfString ~~ FromCharacterCode[65279]]
+  ];
+
 PikchrSVG[File[path_String], opts : OptionsPattern[]] :=
   Module[{bytes},
     If[FileType[path] =!= File, Return[fail["PikchrFileNotFound", "File not found: " <> path]]];
     bytes = ReadByteArray[path];
     If[!ByteArrayQ[bytes] && bytes =!= EndOfFile,
       Return[fail["PikchrFileError", "File could not be read: " <> path]]];
-    PikchrSVG[If[bytes === EndOfFile, "", ByteArrayToString[bytes, "UTF-8"]], opts]
+    PikchrSVG[decode[bytes, path], opts]
   ];
 
 (* Wolfram has arrows of its own in the private use area, which fonts do not
@@ -163,10 +180,7 @@ Pikchr[source : _String | _File, opts : OptionsPattern[]] :=
   ];
 
 (* Import and Export of .pikchr files; registered in Formats.wl. *)
-readSource[path_] :=
-  Module[{bytes = ReadByteArray[path]},
-    If[bytes === EndOfFile, "", ByteArrayToString[bytes, "UTF-8"]]
-  ];
+readSource[path_] := decode[ReadByteArray[path], path];
 
 importSource[path_, ___] := {"Source" -> readSource[path]};
 importSVG[path_, opts___] :=

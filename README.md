@@ -132,6 +132,8 @@ Other tags include `"PikchrFileNotFound"`, `"PikchrInvalidOption"`, and `"Pikchr
 
 HTML entities in labels, such as `&rarr;`, are converted to numeric character references so that the SVG is valid XML.
 
+Files are read as UTF-8, with or without a byte order mark. A file that is not valid UTF-8 is still read, byte by byte, with the warning `Pikchr::utf8`. If the C sources change and the library cannot be rebuilt, `Pikchr::stale` says that the old one is in use.
+
 Wolfram's own arrow characters, such as `\[Rule]` and `\[Implies]`, are replaced by the corresponding Unicode arrows, because fonts do not contain them.
 
 Pikchr writes spaces inside labels as non-breaking spaces. Keep this in mind when searching the SVG for label text.

@@ -149,3 +149,38 @@ VerificationTest[
   With[{svg = PikchrSVG["box \"\[Rule]|\[RuleDelayed]|\[TwoWayRule]|\[Implies]|\[DirectedEdge]|\[Function]\""]},
     StringContainsQ[svg, "\[RightArrow]|:\[RightArrow]|\[LeftRightArrow]|\[DoubleRightArrow]|\[RightArrow]|\[RightTeeArrow]"]],
   True, TestID -> "wolfram-arrows"]
+
+(* A file that is not UTF-8 is read, with a warning *)
+encodingDirectory = CreateDirectory[];
+writeBytes[name_, bytes_] :=
+  With[{path = FileNameJoin[{encodingDirectory, name}]},
+    Module[{stream = OpenWrite[path, BinaryFormat -> True]},
+      BinaryWrite[stream, ByteArray[bytes]]; Close[stream]];
+    path];
+latin1 = writeBytes["latin1.pikchr", ToCharacterCode["box \"\[ADoubleDot]\""]];
+
+VerificationTest[
+  StringStartsQ[PikchrSVG[File[latin1]], "<svg"],
+  True, {Pikchr::utf8}, TestID -> "latin1-file"]
+
+VerificationTest[
+  Head[Import[latin1]],
+  Graphics, {Pikchr::utf8}, TestID -> "latin1-import"]
+
+VerificationTest[
+  StringStartsQ[PikchrSVG[File[writeBytes["utf8.pikchr",
+    Normal[StringToByteArray["box \"\[ADoubleDot] \|01f600\"\r\n", "UTF-8"]]]]], "<svg"],
+  True, {}, TestID -> "utf8-file-no-warning"]
+
+bom = writeBytes["bom.pikchr",
+  Join[{239, 187, 191}, Normal[StringToByteArray["box \"a\"\n", "UTF-8"]]]];
+
+VerificationTest[
+  StringStartsQ[PikchrSVG[File[bom]], "<svg"],
+  True, {}, TestID -> "byte-order-mark"]
+
+VerificationTest[
+  Import[bom, "Source"],
+  "box \"a\"\n", TestID -> "byte-order-mark-source"]
+
+DeleteDirectory[encodingDirectory, DeleteContents -> True];

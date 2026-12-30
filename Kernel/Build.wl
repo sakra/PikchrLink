@@ -78,14 +78,23 @@ PikchrLink`Private`buildHint[] :=
 PikchrLink`Private`buildLibrary[root_] :=
   PikchrLink`Private`buildLibrary[root, PikchrLink`Private`libraryFile[root]];
 
+(* CreateLibrary removes an existing library when compiling fails, so it builds in
+   a new subdirectory, and the result replaces the old library only on success. *)
 PikchrLink`Private`buildLibrary[root_, file_] :=
-  Module[{target = DirectoryName[file], library},
+  Module[{target = DirectoryName[file], temporary, library, result = $Failed},
     Needs["CCompilerDriver`"];
-    If[!DirectoryQ[target], CreateDirectory[target, CreateIntermediateDirectories -> True]];
+    temporary = FileNameJoin[{target, "build-" <> CreateUUID[]}];
+    CreateDirectory[temporary, CreateIntermediateDirectories -> True];
     library = CCompilerDriver`CreateLibrary[
       PikchrLink`Private`sourceFiles[root], "PikchrLink",
-      "TargetDirectory" -> target,
+      "TargetDirectory" -> temporary,
       "Libraries" -> If[$OperatingSystem === "Windows", {}, {"m"}]
     ];
-    If[StringQ[library], library, $Failed]
+    If[StringQ[library],
+      (* Removing the old file first leaves a loaded copy of it intact. *)
+      If[FileExistsQ[file], Quiet[DeleteFile[file]]];
+      If[!FileExistsQ[file] && StringQ[RenameFile[library, file]], result = file]
+    ];
+    Quiet[DeleteDirectory[temporary, DeleteContents -> True]];
+    result
   ];
