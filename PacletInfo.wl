@@ -1,5 +1,8 @@
 PacletObject[<|
-  "Name" -> "PikchrLink",
+  "Name" -> "SaschaKratky/PikchrLink",
+  "PublisherID" -> "SaschaKratky",
+  "Creator" -> "Sascha Kratky",
+  "License" -> "MIT",
   "Version" -> "0.1.0",
   "WolframVersion" -> "13.0+",
   "Description" -> "Wolfram Language interface to the Pikchr diagram language",

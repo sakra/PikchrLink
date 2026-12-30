@@ -4,6 +4,17 @@ PikchrLink is a Wolfram Language interface to the [Pikchr](https://pikchr.org/) 
 
 This is an early prototype. It has only been built and tested on `MacOSX-x86-64` with Wolfram 16.0.
 
+## Installation
+
+Download the `.paclet` file of a release and install it:
+
+```wolfram
+PacletInstall["/path/to/SaschaKratky__PikchrLink-0.1.0.paclet"]
+Needs["PikchrLink`"]
+```
+
+Or clone the repository and load it as described under Usage.
+
 ## Requirements
 
 - Wolfram Language (`PacletInfo.wl` declares 13.0+, not yet verified below 16.0)
@@ -39,10 +50,10 @@ To create an installable paclet archive:
 wolframscript -file Scripts/Package.wls
 ```
 
-This writes `build/PikchrLink-<version>.paclet`, replacing an existing archive of the same version. It also indexes the documentation for search, which only the installed paclet has. It contains the library for the current platform only; other platforms compile it on first load. Install it with `PacletInstall`:
+This writes `build/SaschaKratky__PikchrLink-<version>.paclet`, replacing an existing archive of the same version. It also indexes the documentation for search, which only the installed paclet has. It contains the library for the current platform only; other platforms compile it on first load. Install it with `PacletInstall`:
 
 ```wolfram
-PacletInstall["/path/to/PikchrLink/build/PikchrLink-0.1.0.paclet"]
+PacletInstall["/path/to/PikchrLink/build/SaschaKratky__PikchrLink-0.1.0.paclet"]
 ```
 
 ## Usage
@@ -167,3 +178,7 @@ TestReport["Tests/SymbolicPikchr.wlt"]
 ```
 
 For the Pikchr language itself, see the [Pikchr documentation](https://pikchr.org/home/doc/trunk/doc/userman.md).
+
+## License
+
+PikchrLink is licensed under the [MIT License](LICENSE). The bundled Pikchr source has its own license, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).

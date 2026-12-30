@@ -12,8 +12,8 @@ Notebook[{Cell["PikchrSVG", "ObjectName"],
       "InlineFormula"], ") and ", Cell[BoxData["\"CSSClass\""], 
       "InlineFormula"], " (default ", Cell[BoxData["None"], "InlineFormula"], 
      "), as for ", Cell[BoxData[ButtonBox["Pikchr", BaseStyle -> "Link", 
-        ButtonData -> "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"], 
-     "."}], "Notes"], 
+        ButtonData -> "paclet:SaschaKratky/PikchrLink/ref/Pikchr"]], 
+      "InlineFormula"], "."}], "Notes"], 
   Cell[TextData[{"The SVG has a transparent background."}], "Notes"], 
   Cell[TextData[
     {
@@ -34,21 +34,23 @@ Notebook[{Cell["PikchrSVG", "ObjectName"],
            Cell[BoxData["True"], "Output"]}, Open]]}, Open]]}, Open]], 
   Cell[CellGroupData[{Cell["See Also", "SeeAlsoSection"], 
      Cell[TextData[{Cell[BoxData[ButtonBox["Pikchr", BaseStyle -> "Link", 
-           ButtonData -> "paclet:PikchrLink/ref/Pikchr"]], "InlineFormula"], 
-        " \[FilledVerySmallSquare] ", Cell[BoxData[ButtonBox["\"Pikchr\"", 
-           BaseStyle -> "Link", ButtonData -> 
-            "paclet:PikchrLink/ref/format/Pikchr"]], "InlineFormula"]}], 
-      "SeeAlso"]}, Open]], 
+           ButtonData -> "paclet:SaschaKratky/PikchrLink/ref/Pikchr"]], 
+         "InlineFormula"], " \[FilledVerySmallSquare] ", 
+        Cell[BoxData[ButtonBox["\"Pikchr\"", BaseStyle -> "Link", 
+           ButtonData -> 
+            "paclet:SaschaKratky/PikchrLink/ref/format/Pikchr"]], 
+         "InlineFormula"]}], "SeeAlso"]}, Open]], 
   Cell[CellGroupData[{Cell["Metadata", "MetadataSection"], 
      Cell["Categorization", "CategorizationSection"], 
      Cell["Symbol", "Categorization"], Cell["PikchrLink", "Categorization"], 
-     Cell["PikchrLink`", "Categorization"], Cell["PikchrLink/ref/PikchrSVG", 
-      "Categorization"]}, Closed]]}, TaggingRules -> 
-  {"Paclet" -> "PikchrLink", "Metadata" -> {"context" -> "PikchrLink`", 
-     "keywords" -> {"PikchrSVG", "PikchrLink", "Pikchr", "diagram"}, 
+     Cell["PikchrLink`", "Categorization"], 
+     Cell["SaschaKratky/PikchrLink/ref/PikchrSVG", "Categorization"]}, 
+    Closed]]}, TaggingRules -> {"Paclet" -> "SaschaKratky/PikchrLink", 
+   "Metadata" -> {"context" -> "PikchrLink`", "keywords" -> 
+      {"PikchrSVG", "PikchrLink", "Pikchr", "diagram"}, 
      "title" -> "PikchrSVG", "type" -> "Symbol", 
-     "uri" -> "PikchrLink/ref/PikchrSVG", "summary" -> 
-      "PikchrSVG converts Pikchr diagram source to an SVG string.", 
-     "paclet" -> "PikchrLink", "label" -> "PikchrLink", "index" -> True, 
-     "language" -> "en"}}, StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, 
-   "Reference.nb"]]
+     "uri" -> "SaschaKratky/PikchrLink/ref/PikchrSVG", 
+     "summary" -> "PikchrSVG converts Pikchr diagram source to an SVG \
+string.", "paclet" -> "SaschaKratky/PikchrLink", "label" -> "PikchrLink", 
+     "index" -> True, "language" -> "en"}}, 
+ StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]

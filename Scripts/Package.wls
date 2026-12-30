@@ -1,5 +1,5 @@
 #!/usr/bin/env wolframscript
-(* Packages PikchrLink as build/PikchrLink-<version>.paclet, including the library
+(* Packages PikchrLink as build/SaschaKratky__PikchrLink-<version>.paclet, including the library
    for the current platform. An existing archive of that version is replaced. *)
 root = ParentDirectory[DirectoryName[ExpandFileName[$InputFileName]]];
 Get[FileNameJoin[{root, "Kernel", "Build.wl"}]];
@@ -12,7 +12,8 @@ If[PikchrLink`Private`libraryOutdatedQ[root] &&
 (* Stage only the paclet's own files, to keep .git and the tests out. *)
 temp = CreateDirectory[];
 stage = CreateDirectory[FileNameJoin[{temp, "PikchrLink"}]];
-CopyFile[FileNameJoin[{root, "PacletInfo.wl"}], FileNameJoin[{stage, "PacletInfo.wl"}]];
+Scan[CopyFile[FileNameJoin[{root, #}], FileNameJoin[{stage, #}]] &,
+  {"PacletInfo.wl", "LICENSE", "THIRD-PARTY-NOTICES.md"}];
 Scan[CopyDirectory[FileNameJoin[{root, #}], FileNameJoin[{stage, #}]] &,
   {"Kernel", "CSource", "LibraryResources", "Documentation"}];
 
